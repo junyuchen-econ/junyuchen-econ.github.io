@@ -5,16 +5,19 @@
       <!-- Nameplate: vertical red plate, always the Chinese name -->
       <a class="navbar-brand title" lang="zh" href="{% if page.lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">陈俊宇</a>
 
+      {% capture lang_toggle %}
+        {% if page.lang_url %}
+          <a class="lang-toggle" href="{{ page.lang_url | relative_url }}"
+             title="{% if page.lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}"
+             aria-label="{% if page.lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}">
+            {% if page.lang == 'zh' %}English{% else %}中文{% endif %}
+          </a>
+        {% endif %}
+      {% endcapture %}
+
       <div class="masthead-meta">
         <div class="masthead-top">
           <span class="masthead-en">JUNYU CHEN</span>
-          {% if page.lang_url %}
-            <a class="lang-toggle" href="{{ page.lang_url | relative_url }}"
-               title="{% if page.lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}"
-               aria-label="{% if page.lang == 'zh' %}Switch to English{% else %}切换到中文{% endif %}">
-              {% if page.lang == 'zh' %}English{% else %}中文{% endif %}
-            </a>
-          {% endif %}
         </div>
 
         <!-- Dateline: places -->
@@ -123,6 +126,8 @@
           {% endif %}
 
         </ul>
+        <!-- language switch at the right end of the nav row -->
+        {{ lang_toggle }}
       </div>
 
       </div>

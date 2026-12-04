@@ -18,6 +18,7 @@ profile:
     <p class="profile-meta">The Netherlands</p>
     <p class="profile-email"><a href="mailto:junyu.chen@rug.nl">junyu.chen at rug.nl</a></p>
     <div class="profile-social">
+      <a href="https://www.rug.nl/staff/junyu.chen/?lang=en" title="University of Groningen staff page" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns"></i></a>
       <a href="https://scholar.google.com/citations?user=A_4P1F8AAAAJ" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
       <a href="https://orcid.org/0009-0002-8056-6129" title="ORCID" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>
       <a href="https://www.linkedin.com/in/junyu-chen-academic/" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
@@ -33,7 +34,9 @@ announcements:
   limit: 3
 ---
 
-Welcome! I am a PhD candidate in Economics at the University of Groningen (RUG), the Netherlands (NL).
+Welcome! I am a PhD candidate in Economics<br>
+at the University of Groningen (RUG),<br>
+the Netherlands (NL).
 
 #### Research Interests
 
@@ -46,7 +49,7 @@ Financial Econometrics and Machine Learning.
 
 #### Research Visits
 
-- Department of Statistics and Data Science, Tshinghua University (2027)
+- Department of Statistics and Data Science, Tsinghua University (2027)
 - School of Economics, University College London (2026)
 - School of Economics, University of Bristol (2026)
 - Department of Statistics, University of Chicago (2025)
