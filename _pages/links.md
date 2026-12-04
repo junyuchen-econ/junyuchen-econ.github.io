@@ -11,6 +11,7 @@ _styles: |
 ---
 
 #### Mathematics Genealogy
+{: #mathematics-genealogy}
 
 <div class="lead-story" markdown="1">
 My academic lineage can trace to Carl Friedrich Gauss.
@@ -24,6 +25,7 @@ See the full advisor chain on the [Mathematics Genealogy Project](https://www.ma
 </div>
 
 #### Advisors
+{: #advisors}
 
 - [Tom Boot](https://sites.google.com/view/tomboot) (U Groningen) 
     - Macroeconomic forecasting, causal inference.
@@ -35,11 +37,13 @@ See the full advisor chain on the [Mathematics Genealogy Project](https://www.ma
     - Econometrics, machine learning methods, high dimensional statistics
 
 #### Personal
+{: #personal}
 
 My wife Xinyi Zhang (PhD in Electrical Engineering) and I have two cats.
 
 <img class="site-figure site-figure--portrait" src="/assets/img/cats.jpg" alt="Our two cats">
 
 #### Hobbies
+{: #hobbies}
 
 Tennis, and recently I like the Korean dramas on Netflix.

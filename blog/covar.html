@@ -7,7 +7,7 @@
 <meta name="description" content="An interactive, intuitive guide to CoVaR, the risk of the financial system when one institution is in distress: from Value-at-Risk to CoVaR and ΔCoVaR, estimation by quantile regression, and two decades of research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <script>
 window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code","template"]}};
 </script>
@@ -18,14 +18,14 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
    Colour roles are fixed across the whole post, printed in the site's inks: the system and fitted lines = black ink,
    distress and CoVaR = red, the normal (median) day and true quantiles = gold, individual days = grey. */
 :root{
-  --bg:#f4f0e4; --surface:#fdfbf6; --ink:#1d1a16; --muted:#5a5246; --rule:#dcd5c5; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
+  --bg:#f9f7f2; --surface:#fdfcf9; --ink:#1c1917; --muted:#463f37; --rule:#d6cfc0; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
   --fn:#1d1a16; --fn-soft:rgba(29,26,22,.18);
   --ball:#b22a1f; --ball-fill:rgba(178,42,31,.10); --ball-soft:rgba(178,42,31,.5);
   --mag:#a8751a; --mag-fill:rgba(168,117,26,.12);
   --data:#8a8275; --accent:#b22a1f; --accent-soft:rgba(178,42,31,.16);
-  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;   /* titles only */
+  --sans:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* text, labels, figures */
+  --mono:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* numbers: the text face, with tabular figures */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#191813; --surface:#211f1a; --ink:#ece6d8; --muted:#a39d92; --rule:#38352d; --grid:#2a2822; --line:rgba(140,170,230,.08); --shade:rgba(228,233,239,.05);
@@ -43,8 +43,8 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
   color-scheme:dark; }
 
 [hidden]{display:none!important;}
-/* telegram paper: warm newsprint with faint blue typing rules */
-body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
+/* plain paper, the same as the main site */
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
 .page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 80px;display:grid;gap:56px;}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;}
 a:hover{text-decoration-thickness:2px;}
@@ -71,7 +71,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.4vw,54px);lin
 }
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.4vw,34px);line-height:1.18;letter-spacing:-.006em;margin:0;text-wrap:balance;display:flex;gap:14px;align-items:baseline;}
 h2 .num{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px;line-height:1.6;transform:translateY(-4px);}
-h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
+h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
 .mjx-d{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:center;max-width:100%;}
 .mjx-d svg{max-width:none;}
 .mjx-d mjx-container[display="true"]{margin:0!important;}
@@ -100,7 +100,7 @@ svg.plot{display:block;}
 .hscroll>svg.plot{min-width:540px;}
 svg text{font-family:var(--sans);}
 svg .mono{font-family:var(--mono);}
-svg .it{font-family:var(--serif);font-style:italic;}
+svg .it{font-family:var(--sans);font-style:italic;}
 svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;}
 svg .hit{cursor:pointer;fill:transparent;}
 svg .hit:focus{outline:none;}
@@ -137,7 +137,7 @@ svg .hit:focus-visible{stroke:var(--accent);stroke-width:2;}
 .dots{display:flex;gap:6px;flex-wrap:wrap;}
 .dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer;}
 .dots button[aria-current="step"]{background:var(--accent);border-color:var(--accent);}
-.steps h4{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35;margin:0;text-wrap:balance;}
+.steps h4{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;margin:0;text-wrap:balance;}
 .steps .body{display:grid;gap:10px;font-size:16.5px;line-height:1.58;min-width:0;}
 .steps .body p{margin:0;}
 .steps .mjx-d{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;}
@@ -146,6 +146,23 @@ svg .hit:focus-visible{stroke:var(--accent);stroke-width:2;}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);}
 .btn:disabled{opacity:.4;cursor:default;}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Phones and tablets. The walkthrough stays at the bottom of the screen while its figure is in
+   view, so the change each step makes can be seen; anything that scrolls sideways shows a soft
+   shadow on the side where more is hidden. */
+@media (max-width:900px){
+  .steps{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;max-height:44vh;overflow-y:auto;padding:12px 14px;gap:8px;box-shadow:0 -8px 26px rgba(0,0,0,.14);}
+  .steps h4{font-size:19px;}
+  .steps .body{font-size:15.5px;line-height:1.5;}
+}
+.hscroll,.mjx-d{
+  background:
+    linear-gradient(to right,var(--scroll-bg,var(--surface)) 30%,transparent) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--scroll-bg,var(--surface)) 30%,transparent) right center/36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll;
+}
+.prose .mjx-d{--scroll-bg:var(--bg);}
 
 /* closing */
 .summary{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;display:grid;gap:12px;max-width:760px;}
@@ -161,7 +178,7 @@ footer p{margin:0;}
 .lit-body::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);}
 .lit li:last-child .lit-body{padding-bottom:4px;}
 .lit-tag{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.lit-title{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;}
+.lit-title{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;}
 .lit-title:hover{color:var(--accent);text-decoration:underline;}
 .lit-meta{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);}
 .lit-body p{margin:4px 0 0;font-size:16.5px;line-height:1.58;}
@@ -184,7 +201,7 @@ footer p{margin:0;}
     <div class="prose">
       <h2 id="mot-title">A motivating example</h2>
       <p>In September 2008 Lehman Brothers failed, and within days the trouble spread to other banks, money-market funds and insurers. Before the crisis, risk was mostly measured bank by bank. But a bank can look safe on its own and still drag the whole system down when it gets into trouble.</p>
-      <p>CoVaR, proposed by Tobias Adrian and Markus Brunnermeier, measures exactly this: the risk of the financial system <i>given that</i> one institution is in distress. The difference between that risk and the system's risk on a normal day, called ΔCoVaR, is the institution's contribution to systemic risk.</p>
+      <p>CoVaR, proposed by Tobias Adrian and Markus Brunnermeier, asks the question that bank-by-bank measures miss: how risky is the financial system <i>on the days when</i> one institution is in distress? ΔCoVaR compares this with the days when that institution is doing normally. The gap is called the institution's contribution to systemic risk.</p>
       <h3>The setup</h3>
       <p>Let \(X^i\) be the daily return of institution \(i\), say a bank, and \(X^{\text{sys}}\) the return of the financial system, for example an index of all financial firms. Returns are in percent, so losses are negative numbers. Throughout, \(q\) is a small probability such as 5%.</p>
     </div>
@@ -198,10 +215,11 @@ footer p{margin:0;}
       <h2><span class="num">1</span>Value-at-Risk: one bank on its own</h2>
       <p>The Value-at-Risk of the bank is the return that is beaten on all but the worst \(q\) share of days:</p>
       <div class="mjx-d">\[ \Pr\bigl(X^i\le \text{VaR}^i_q\bigr)=q. \]</div>
-      <p>In words, it is the \(q\)-quantile of the bank's returns. With \(q=5\%\), the bank loses more than its VaR on one day in twenty.</p>
+      <p>In words: the probability that the bank's return is at or below its VaR is \(q\). Such a cut-off is called the \(q\)-quantile of the returns. With \(q=5\%\), the bank loses more than its VaR on one day in twenty.</p>
     </div>
     <aside class="side">
       <p><b>Why 5%?</b> Regulators traditionally look at \(q=1\%\). The figures use 5% so that the tail contains enough days to see; the slider goes down to 1%.</p>
+      <p><b>A note on signs.</b> Adrian and Brunnermeier measure losses, so their VaR and CoVaR are positive numbers. This post uses returns, so the same numbers appear here with a minus sign.</p>
     </aside>
   </div>
 
@@ -210,11 +228,11 @@ footer p{margin:0;}
     <div class="lab">
       <div class="figs">
         <div class="fig">
-          <div class="key"><span class="c-data"><i class="sq" style="background:var(--shade)"></i><span>days per return range</span></span><span class="c-ball"><i class="sq"></i><span>the worst q of days</span></span><span class="c-fn"><i class="dash"></i><span>model density</span></span></div>
-          <svg id="f1-hist" class="plot" viewBox="0 0 560 300" role="img" aria-label="Histogram of the bank's daily returns with its Value-at-Risk"></svg>
+          <div class="key"><span class="c-data"><i class="sq" style="background:var(--shade)"></i><span>days in each 0.5% range</span></span><span class="c-ball"><i class="sq"></i><span>days below the VaR</span></span><span class="c-fn"><i class="dash"></i><span>expected by the model</span></span></div>
+          <div class="hscroll"><svg id="f1-hist" class="plot" viewBox="0 0 560 300" role="img" aria-label="Histogram of the bank's daily returns with its Value-at-Risk"></svg></div>
         </div>
         <div class="controls">
-          <div class="ctl"><label for="f1-q">Tail probability <span style="font-style:italic;font-family:var(--serif)">q</span></label><input id="f1-q" type="range" min="1" max="10" step="1" value="5"><output id="f1-qout" for="f1-q">5%</output></div>
+          <div class="ctl"><label for="f1-q">Tail probability <span style="font-style:italic;font-family:var(--sans)">q</span></label><input id="f1-q" type="range" min="1" max="10" step="1" value="5"><output id="f1-qout" for="f1-q">5%</output></div>
         </div>
         <div class="readout">
           <span>VaR of the bank <b id="f1-var" class="c-ball"></b></span>
@@ -230,7 +248,7 @@ footer p{margin:0;}
       <p>These are 1,000 daily returns of one bank, about four years of trading. Each bar counts the days with a return in that range.</p>
     </div>
     <div class="step" data-title="The worst 5% of days">
-      <p>The red bars are the worst 5% of days, about 50 of the 1,000.</p>
+      <p>Red marks the worst 5% of days: about 50 of the 1,000 (48 in this sample).</p>
     </div>
     <div class="step" data-title="VaR is the cut-off">
       <p>VaR is the return that separates those days from the rest:</p>
@@ -248,14 +266,15 @@ footer p{margin:0;}
   <div class="row">
     <div class="prose">
       <h2><span class="num">2</span>CoVaR: the system when one bank is in trouble</h2>
-      <p>CoVaR is the VaR of the system, computed only over the days on which the bank is in distress, that is, at its own VaR:</p>
+      <p>CoVaR is the VaR of the system, computed only over the days on which the bank is in distress, that is, at its own VaR (the bar \(\mid\) reads "given that"):</p>
       <div class="mjx-d">\[ \Pr\bigl(X^{\text{sys}}\le \text{CoVaR}^{\text{sys}|i}_q \;\big|\; X^i=\text{VaR}^i_q\bigr)=q. \]</div>
-      <p>To isolate what the bank adds, compare it with the same quantity on a normal day, when the bank is at its median return:</p>
-      <div class="mjx-d">\[ \Delta\text{CoVaR}^{\text{sys}|i}_q=\text{CoVaR}^{\text{sys}\,|\,X^i=\text{VaR}^i_q}_q-\text{CoVaR}^{\text{sys}\,|\,X^i=\text{Median}^i}_q. \]</div>
-      <p>The more negative ΔCoVaR, the more the system suffers when this bank is in trouble.</p>
+      <p>To see how much the bank's distress matters, compare this with a normal day for the bank, when its return is at its median, the middle value of its returns:</p>
+      <div class="mjx-d">\[ \begin{aligned} \Delta\text{CoVaR}^{\text{sys}|i}_q=\;&\text{CoVaR}^{\text{sys}\,|\,X^i=\text{VaR}^i_q}_q\\ &-\text{CoVaR}^{\text{sys}\,|\,X^i=\text{Median}^i}_q. \end{aligned} \]</div>
+      <p>The more negative ΔCoVaR is, the worse the system's bad days are when this bank is in trouble.</p>
     </div>
     <aside class="side">
       <p><b>Risky is not the same as systemic.</b> A bank with a large VaR need not have a large ΔCoVaR, and the other way round. Adrian and Brunnermeier find that across institutions the two are only loosely related, which is why supervising each bank's own risk is not enough.</p>
+      <p><b>Together, not because.</b> ΔCoVaR measures how strongly the bank and the system fall together in bad times. It does not say that the bank causes the system's losses: both may be hit by the same shock.</p>
     </aside>
   </div>
 
@@ -264,11 +283,11 @@ footer p{margin:0;}
     <div class="lab">
       <div class="figs">
         <div class="fig">
-          <div class="key"><span class="c-data"><i class="dot"></i><span>a day</span></span><span class="c-fn"><i class="dash"></i><span>VaR of the system</span></span><span class="c-ball"><i></i><span>CoVaR, bank in distress</span></span><span class="c-mag"><i></i><span>CoVaR, normal day</span></span></div>
-          <svg id="f2-scat" class="plot" viewBox="0 0 560 380" role="img" aria-label="Scatter plot of the bank's and the system's daily returns with VaR, CoVaR and ΔCoVaR"></svg>
+          <div class="key"><span class="c-data"><i class="dot"></i><span>a day</span></span><span class="c-fn"><i class="dash"></i><span>VaR of the system</span></span><span class="c-ball"><i></i><span>CoVaR, bank in distress</span></span><span class="c-mag"><i></i><span>CoVaR, bank on a normal day</span></span></div>
+          <div class="hscroll"><svg id="f2-scat" class="plot" viewBox="0 0 560 400" role="img" aria-label="Scatter plot of the bank's and the system's daily returns with VaR, CoVaR and ΔCoVaR"></svg></div>
         </div>
         <div class="controls">
-          <div class="ctl"><label for="f2-q">Tail probability <span style="font-style:italic;font-family:var(--serif)">q</span></label><input id="f2-q" type="range" min="1" max="10" step="1" value="5"><output id="f2-qout" for="f2-q">5%</output></div>
+          <div class="ctl"><label for="f2-q">Tail probability <span style="font-style:italic;font-family:var(--sans)">q</span></label><input id="f2-q" type="range" min="1" max="10" step="1" value="5"><output id="f2-qout" for="f2-q">5%</output></div>
           <div class="ctl"><label for="f2-lam">Link between bank and system</label><input id="f2-lam" type="range" min="0" max="1" step="0.05" value="1"><output id="f2-lamout" for="f2-lam">strong</output></div>
           <div class="ctl"><span>Distress means</span><span class="seg" role="group" aria-label="Definition of distress"><button id="f2-eq" type="button" aria-pressed="true">at its VaR</button><button id="f2-le" type="button" aria-pressed="false">at or below its VaR</button></span></div>
         </div>
@@ -291,23 +310,25 @@ footer p{margin:0;}
       <p>The dashed line is the system's VaR: on 5% of all days the system does worse.</p>
     </div>
     <div class="step" data-title="Days when the bank is in distress">
-      <p>Now keep only the days on which the bank is at its VaR, the red band.</p>
+      <p>Now keep only the days on which the bank's return is close to its VaR, the red band.</p>
     </div>
     <div class="step" data-title="CoVaR">
-      <p>CoVaR is the system's 5% quantile on those days only (the red bar):</p>
+      <p>CoVaR is the system's 5% quantile on those days only (the red bar; the red dots are the days below it):</p>
       <div class="mjx-d">\[ \Pr\bigl(X^{\text{sys}}\le \text{CoVaR}\;\big|\;X^i=\text{VaR}^i_q\bigr)=q. \]</div>
-      <p>It lies well below the system's ordinary VaR: when this bank is in trouble, the system is too.</p>
+      <p>It lies well below the system's ordinary VaR: on this bank's bad days, the system's bad days are worse.</p>
     </div>
     <div class="step" data-title="ΔCoVaR: distress minus a normal day">
-      <p>The gold bar is the same quantile on days when the bank is at its median, a normal day. ΔCoVaR is the distance between the two bars: how much worse the system's tail becomes because of this bank's distress.</p>
+      <p>The gold bar is the same 5% quantile on normal days for the bank, when its return is at its median. ΔCoVaR is the distance between the two bars: how much worse the system's bad days are when the bank is in distress than when it has a normal day.</p>
+      <p>The gold bar is not the dashed line. The dashed line counts all days, the bank's bad ones included; the gold bar counts only the bank's normal days.</p>
     </div>
     <div class="step" data-title="No link, no contribution">
       <p>With the link set to zero, the bank's own VaR is unchanged, but its distress tells us nothing about the system: CoVaR equals the system's VaR, and ΔCoVaR is zero.</p>
       <p>A risky bank need not be a systemic one.</p>
     </div>
-    <div class="step" data-title="A stricter idea of distress">
-      <p>Conditioning on the bank being <i>exactly</i> at its VaR is a single, knife-edge event. Girardi and Ergün condition instead on the bank being at or below its VaR, all of the red region.</p>
-      <p>That includes the bank's very worst days, so CoVaR falls further. Mainik and Schaanning show that this version also behaves better when the link becomes stronger (see the literature below).</p>
+    <div class="step" data-title="A wider idea of distress">
+      <p>Being <i>exactly</i> at its VaR is a single point, and almost no day hits it. Girardi and Ergün instead count every day on which the bank is at or below its VaR, all of the red region.</p>
+      <p>That includes the bank's very worst days, so CoVaR is more negative. Mainik and Schaanning show that with this version a stronger link never makes CoVaR milder (see the literature below).</p>
+      <p>ΔCoVaR is left blank here, because this post works it out only for the first definition.</p>
     </div>
   </template>
 </section>
@@ -317,8 +338,11 @@ footer p{margin:0;}
   <div class="row">
     <div class="prose">
       <h2><span class="num">3</span>Estimating CoVaR with quantile regression</h2>
-      <p>In real data there are hardly any days on which a bank is exactly at its VaR, so CoVaR cannot be read off a band of days. Adrian and Brunnermeier estimate it with quantile regression: a line through the cloud with a share \(q\) of the days below it,</p>
-      <div class="mjx-d">\[ (\hat\alpha_q,\hat\beta_q)=\arg\min_{\alpha,\beta}\;\sum_{t=1}^{T}\rho_q\bigl(X^{\text{sys}}_t-\alpha-\beta X^i_t\bigr),\qquad \rho_q(u)=u\,\bigl(q-\mathbb 1\{u<0\}\bigr). \]</div>
+      <p>In real data almost no day has the bank exactly at its VaR. A narrow band around the VaR helps, but it holds few days: in Figure 2 the band has 43 of the 1,000 days, so the 5% quantile rests on just two of them.</p>
+      <p>Adrian and Brunnermeier instead use all the days at once, with quantile regression: a line through the cloud with a share \(q\) of the days below it. The line has an intercept \(\alpha\) and a slope \(\beta\), chosen so that the total cost over all \(T\) days is as small as possible:</p>
+      <div class="mjx-d">\[ (\hat\alpha_q,\hat\beta_q)=\arg\min_{\alpha,\beta}\;\sum_{t=1}^{T}\rho_q\bigl(X^{\text{sys}}_t-\alpha-\beta X^i_t\bigr). \]</div>
+      <p>Here \(\rho_q(u)\) is the cost of a day that lies a distance \(u\) from the line, where a negative \(u\) means below the line:</p>
+      <div class="mjx-d">\[ \rho_q(u)=\begin{cases} q\,|u| & \text{if } u\ge 0,\\ (1-q)\,|u| & \text{if } u<0. \end{cases} \]</div>
       <p>Then CoVaR is the line evaluated at the bank's VaR.</p>
     </div>
     <aside class="side">
@@ -337,16 +361,16 @@ footer p{margin:0;}
           </div>
           <div class="fig">
             <div class="key"><span class="c-fn"><i></i><span>tilted loss ρ<sub>q</sub></span></span></div>
-            <svg id="f3-loss" class="plot" viewBox="0 0 300 340" role="img" aria-label="The tilted check loss of quantile regression"></svg>
+            <svg id="f3-loss" class="plot" viewBox="0 0 340 340" role="img" aria-label="The tilted check loss of quantile regression"></svg>
           </div>
         </div>
         <div class="controls">
-          <div class="ctl"><label for="f3-q">Tail probability <span style="font-style:italic;font-family:var(--serif)">q</span></label><input id="f3-q" type="range" min="1" max="10" step="1" value="5"><output id="f3-qout" for="f3-q">5%</output></div>
+          <div class="ctl"><label for="f3-q">Tail probability <span style="font-style:italic;font-family:var(--sans)">q</span></label><input id="f3-q" type="range" min="1" max="10" step="1" value="5"><output id="f3-qout" for="f3-q">5%</output></div>
         </div>
         <div class="readout">
           <span>fitted line <b id="f3-line" class="c-fn"></b></span>
           <span>days below it <b id="f3-share" class="c-ink"></b></span>
-          <span>CoVaR from the line <b id="f3-hat" class="c-ball"></b></span>
+          <span>CoVaR from the line <b id="f3-hat" class="c-fn"></b></span>
           <span>true CoVaR <b id="f3-true" class="c-mag"></b></span>
         </div>
       </div>
@@ -356,20 +380,20 @@ footer p{margin:0;}
 
   <template id="f3-steps-t">
     <div class="step" data-title="A tilted loss">
-      <p>Quantile regression charges each day by its distance from the line, but unevenly (right panel). With \(q=5\%\), a day below the line costs 0.95 per unit of distance, a day above it only 0.05.</p>
+      <p>Quantile regression charges each day by its distance from the line, but unevenly, as the tilted-loss plot shows. With \(q=5\%\), a day below the line costs 0.95 per unit of distance, a day above it only 0.05.</p>
       <p>The cheapest line therefore sits low, with 5% of the days below it.</p>
     </div>
     <div class="step" data-title="The 5% quantile line">
-      <p>The black line minimises the tilted loss. The red dots are the days below it: 5% of them, as the readout shows.</p>
+      <p>The black line is the one with the smallest total cost. The red dots are the days below it: 5% of all days, as the readout shows.</p>
     </div>
     <div class="step" data-title="Read off CoVaR">
-      <p>Plug the bank's VaR into the line:</p>
-      <div class="mjx-d">\[ \widehat{\text{CoVaR}}=\hat\alpha_q+\hat\beta_q\,\text{VaR}^i_q,\qquad \widehat{\Delta\text{CoVaR}}=\hat\beta_q\bigl(\text{VaR}^i_q-\text{Median}^i\bigr). \]</div>
-      <p>With a straight line, ΔCoVaR is just the slope times the distance between a bad and a normal day.</p>
+      <p>Plug the bank's VaR into the line (the black dot):</p>
+      <div class="mjx-d">\[ \begin{gathered} \widehat{\text{CoVaR}}=\hat\alpha_q+\hat\beta_q\,\text{VaR}^i_q,\\ \widehat{\Delta\text{CoVaR}}=\hat\beta_q\bigl(\text{VaR}^i_q-\text{Median}^i\bigr). \end{gathered} \]</div>
+      <p>With a straight line, ΔCoVaR is just the slope times the distance between the bank's VaR and its median.</p>
     </div>
     <div class="step" data-title="A straight line can miss the tail">
       <p>In this example the true quantile (gold, dashed) bends: when the bank falls hard, the system's risk grows faster than a straight line allows.</p>
-      <p>At the bank's VaR the line gives a CoVaR that is too mild, so it understates the danger exactly where it matters.</p>
+      <p>At the bank's VaR the line gives a CoVaR that is too mild (the black dot lies above the gold dot, the true value), so it understates the danger exactly where it matters.</p>
     </div>
     <div class="step" data-title="Towards flexible models">
       <p>Real systems add more complications: many institutions at once, state variables such as volatility, and information in news. This is why the literature moved to non-linear, high-dimensional and machine-learning versions of quantile regression.</p>
@@ -379,8 +403,9 @@ footer p{margin:0;}
 
   <div class="row">
     <div class="prose">
-      <p>In practice Adrian and Brunnermeier also let the line depend on lagged state variables \(M_{t-1}\), such as market volatility and credit spreads, so that CoVaR moves with market conditions:</p>
+      <p>In practice Adrian and Brunnermeier also let the line depend on market conditions one period earlier, such as market volatility and credit spreads. These are called state variables, written \(M_{t-1}\), and they make CoVaR move with the market:</p>
       <div class="mjx-d">\[ X^{\text{sys}}_t=\alpha_q+\beta_q X^i_t+\gamma_q^{\top}M_{t-1}+\varepsilon_t . \]</div>
+      <p>Here \(\gamma_q\) holds one slope for each state variable, and \(\varepsilon_t\) is the part the line does not explain. The line is placed so that, whatever the bank's return and the state variables are, the system falls below it with probability \(q\).</p>
       <p>Replacing the straight line by a single-index model, a neural network or a <a href="transformer.html">Transformer</a> that also reads the news gives the methods in the second half of the timeline below.</p>
     </div>
   </div>
@@ -410,7 +435,7 @@ footer p{margin:0;}
       <div class="lit-body">
         <span class="lit-tag">dynamic models</span>
         <a class="lit-title" href="https://doi.org/10.1080/07350015.2025.2590126">Dynamic CoVaR modeling and estimation</a>
-        <span class="lit-meta">T. Dimitriadis and Y. Hoga · <i>Journal of Business &amp; Economic Statistics</i></span>
+        <span class="lit-meta">T. Dimitriadis and Y. Hoga · <i>Journal of Business &amp; Economic Statistics</i> 44(4), 1086–1099</span>
         <p>Builds dynamic models, called CoCAViaR, that forecast VaR and CoVaR together as market conditions change, and proves that their two-step estimator is consistent and asymptotically normal. For large US banks the forecasts beat existing benchmarks.</p>
       </div>
     </li>
@@ -420,7 +445,7 @@ footer p{margin:0;}
         <span class="lit-tag">checking forecasts</span>
         <a class="lit-title" href="https://doi.org/10.1080/07350015.2023.2200514">Backtesting systemic risk forecasts using multi-objective elicitability</a>
         <span class="lit-meta">T. Fissler and Y. Hoga · <i>Journal of Business &amp; Economic Statistics</i> 42(2), 485–498</span>
-        <p>Shows that CoVaR cannot be backtested with a single scoring function, as is done for VaR, and introduces multi-objective elicitability to compare and validate CoVaR forecasts, including a traffic-light test.</p>
+        <p>Shows that CoVaR forecasts cannot be ranked with one single score, the way VaR forecasts can. A score with two parts (multi-objective elicitability) makes the comparison possible, and a traffic-light scheme reports the result.</p>
       </div>
     </li>
     <li>
@@ -456,7 +481,7 @@ footer p{margin:0;}
         <span class="lit-tag">definition</span>
         <a class="lit-title" href="https://doi.org/10.1515/strm-2013-1164">On dependence consistency of CoVaR and some other systemic risk measures</a>
         <span class="lit-meta">G. Mainik and E. Schaanning · <i>Statistics &amp; Risk Modeling</i> 31(1), 49–77</span>
-        <p>Shows that when distress means being exactly at the VaR, CoVaR does not always rise as the dependence between institution and system increases, even for normally distributed returns. Defining distress as being at the VaR or worse fixes this.</p>
+        <p>Shows that when distress means being exactly at the VaR, CoVaR does not always get worse as the link between institution and system gets stronger, even for normally distributed returns. Defining distress as being at the VaR or worse fixes this.</p>
       </div>
     </li>
     <li>
@@ -482,11 +507,11 @@ footer p{margin:0;}
 
 <section class="summary" aria-labelledby="sum-title">
   <h2 id="sum-title">In short</h2>
-  <p>VaR measures how badly one institution can do on its worst days. CoVaR measures how badly the whole financial system does on the days that institution is in distress, and ΔCoVaR, the gap to a normal day, is the institution's contribution to systemic risk. A risky bank need not be a systemic one: what matters is how strongly its bad days are tied to everyone else's. CoVaR is estimated with quantile regression, a line or curve with a share q of the days below it, and the research since 2008 has refined the definition of distress, made the regression flexible enough for many institutions, non-linear tails and news text, and developed ways to check the forecasts.</p>
+  <p>VaR measures how badly one institution can do on its worst days. CoVaR measures how badly the whole financial system does on the days that institution is in distress, and ΔCoVaR, the gap to the days when that institution is doing normally, is called its contribution to systemic risk. It measures how the two fall together, not that one causes the other. A risky bank need not be a systemic one: what matters is how strongly its bad days are tied to everyone else's. CoVaR is estimated with quantile regression, a line or curve with a share q of the days below it, and the research since 2008 has refined the definition of distress, made the regression flexible enough for many institutions, non-linear tails and news text, and developed ways to check the forecasts.</p>
 </section>
 
 <footer>
-  <p>The figures use simulated returns: the bank's return is normal with a standard deviation of 2%, and the system follows the bank more closely, and with more spread, on the bank's bad days. Because the model is known, the "true" quantiles in Figures 2 and 3 are exact.</p>
+  <p>The figures use simulated returns. The bank's return is normal with a standard deviation of 2%. The system's return is 0.45 times the bank's return plus noise, and the noise grows on the bank's bad days: the further the bank falls, the wider the system's returns spread. Because the model is known, the VaR, CoVaR and "true" quantile values in the figures are computed from the model itself, not estimated from the dots.</p>
 </footer>
 </div>
 <script>
@@ -556,8 +581,10 @@ function invPhi(p){
 function mean(x,lam){return lam*0.45*x;}
 function spread(x,lam){return 1+lam*0.5*Math.max(0,-x);}
 function condQ(x,q,lam){return mean(x,lam)+spread(x,lam)*invPhi(q);}           /* q-quantile of Y given X = x */
-const XG=[],WG=[];(function(){let s=0;for(let k=0;k<=800;k++){const x=-14+28*k/800,w=Math.exp(-x*x/(2*SX*SX));XG.push(x);WG.push(w);s+=w;}for(let k=0;k<WG.length;k++)WG[k]/=s;})();
-function sysCdf(v,lam,xmax){let num=0,den=0;for(let k=0;k<XG.length;k++){if(XG[k]>xmax)break;num+=WG[k]*Phi((v-mean(XG[k],lam))/spread(XG[k],lam));den+=WG[k];}return num/den;}
+/* Pr(Y <= v | X <= xmax): trapezoid rule over the bank's return, on a grid that ends exactly at xmax */
+function sysCdf(v,lam,xmax){const hi=Math.min(xmax,14),n=800,h=(hi+14)/n;let num=0,den=0;
+  for(let k=0;k<=n;k++){const x=-14+h*k,w=(k===0||k===n?0.5:1)*Math.exp(-x*x/(2*SX*SX));num+=w*Phi((v-mean(x,lam))/spread(x,lam));den+=w;}
+  return num/den;}
 function solve(f,target){let lo=-40,hi=20;for(let it=0;it<60;it++){const mid=(lo+hi)/2;if(f(mid)<target)lo=mid;else hi=mid;}return (lo+hi)/2;}
 function sysVaR(q,lam){return solve(function(v){return sysCdf(v,lam,Infinity);},q);}
 function covarLE(q,lam){return solve(function(v){return sysCdf(v,lam,SX*invPhi(q));},q);}   /* distress = at or below VaR */
@@ -569,21 +596,24 @@ function sample(lam){return Z1.map(function(z,i){const x=SX*z;return [x,mean(x,l
 (function(){
   const S=document.getElementById("f1-hist"),slider=document.getElementById("f1-q");
   let q=0.05,mode={};
-  const xs=lin(-8,8,48,548),ys=lin(0,0.24,250,24),BW=0.5;
+  const xs=lin(-8,8,48,548),ys=lin(0,120,250,24),BW=0.5;   /* bars are 0.5% wide and count days */
   const X=Z1.map(function(z){return SX*z;});
   function draw(){
     const v=SX*invPhi(q);
     clear(S);
-    axes(S,{xs:xs,ys:ys,x0:-8,x1:8,y0:0,y1:0.24,xt:[[-8,"−8"],[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"],[8,"8"]],yt:[[0,"0"],[0.1,"0.1"],[0.2,"0.2"]],xtitle:"bank's daily return (%)",xtitleDy:36,ytitle:"share of days per 1%"});
+    axes(S,{xs:xs,ys:ys,x0:-8,x1:8,y0:0,y1:120,xt:[[-8,"−8"],[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"],[8,"8"]],yt:[[0,"0"],[50,"50"],[100,"100"]],xtitle:"bank's daily return (%)",xtitleDy:36,ytitle:"number of days"});
     const cnt=new Array(32).fill(0);X.forEach(function(x){const b=Math.floor((x+8)/BW);if(b>=0&&b<32)cnt[b]++;});
-    let below=0;X.forEach(function(x){if(x<=v)below++;});
-    cnt.forEach(function(c,b){if(!c)return;const lo=-8+b*BW,dv=c/(N*BW),tail=mode.tail&&lo+BW<=v+1e-9;
-      E("rect",{x:xs(lo)+0.5,y:ys(dv),width:xs(BW)-xs(0)-1,height:ys(0)-ys(dv),fill:tail?"var(--ball-fill)":"var(--shade)",stroke:tail?"var(--ball)":"var(--data)","stroke-width":1},S);});
-    let d="";for(let k=0;k<=200;k++){const x=-8+16*k/200;d+=(k?"L":"M")+xs(x).toFixed(1)+","+ys(Math.exp(-x*x/8)/(SX*Math.sqrt(2*Math.PI))).toFixed(1);}
+    let below=0,top=0;X.forEach(function(x){if(x<=v)below++;});
+    /* each bar is red to the left of the VaR and grey to the right, so the bar the VaR cuts through is split */
+    cnt.forEach(function(c,b){if(!c)return;const lo=-8+b*BW,hi=lo+BW,y=ys(c),h=ys(0)-y,cut=mode.tail?Math.max(lo,Math.min(hi,v)):lo;
+      if(lo<v)top=Math.max(top,c);
+      if(cut>lo)E("rect",{x:xs(lo)+0.5,y:y,width:Math.max(0,xs(cut)-xs(lo)-(cut<hi?0.5:1)),height:h,fill:"var(--ball-fill)",stroke:"var(--ball)","stroke-width":1},S);
+      if(cut<hi)E("rect",{x:xs(cut)+(cut>lo?0:0.5),y:y,width:Math.max(0,xs(hi)-xs(cut)-(cut>lo?0.5:1)),height:h,fill:"var(--shade)",stroke:"var(--data)","stroke-width":1},S);});
+    let d="";for(let k=0;k<=200;k++){const x=-8+16*k/200;d+=(k?"L":"M")+xs(x).toFixed(1)+","+ys(N*BW*Math.exp(-x*x/8)/(SX*Math.sqrt(2*Math.PI))).toFixed(1);}
     E("path",{d:d,fill:"none",stroke:"var(--fn)","stroke-width":1.6,"stroke-dasharray":"6 4"},S);
-    if(mode.cut){E("line",{x1:xs(v),x2:xs(v),y1:ys(0),y2:ys(0.24),stroke:"var(--ball)","stroke-width":2.2},S);
-      TX(S,xs(v)-6,ys(0.22),"VaR = "+pct(v),{"text-anchor":"end",fill:"var(--ball)","font-weight":"600","font-size":"12.5",class:"halo"});}
-    if(mode.tail)TX(S,xs(-6.6),ys(0.06),"worst "+Math.round(q*100)+"% of days",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"halo"});
+    if(mode.cut){E("line",{x1:xs(v),x2:xs(v),y1:ys(0),y2:ys(120),stroke:"var(--ball)","stroke-width":2.2},S);
+      TX(S,xs(v)-6,ys(110),"VaR = "+pct(v),{"text-anchor":"end",fill:"var(--ball)","font-weight":"600","font-size":"12.5",class:"halo"});}
+    if(mode.tail)TX(S,xs(v)-8,ys(top)-9,"worst "+Math.round(q*100)+"% of days",{"text-anchor":"end",fill:"var(--ball)","font-size":"11.5",class:"halo"});
     document.getElementById("f1-qout").textContent=Math.round(q*100)+"%";
     document.getElementById("f1-var").textContent=pct(v);
     document.getElementById("f1-n").textContent=below+" of "+N.toLocaleString("en-US");
@@ -600,65 +630,80 @@ function sample(lam){return Z1.map(function(z,i){const x=SX*z;return [x,mean(x,l
 
 /* =================== FIGURE 2: CoVaR and ΔCoVaR =================== */
 (function(){
-  const S=document.getElementById("f2-scat"),qs=document.getElementById("f2-q"),ls=document.getElementById("f2-lam");
+  const S=document.getElementById("f2-scat"),qs=document.getElementById("f2-q"),ls=document.getElementById("f2-lam"),scroller=S.parentNode;
   let q=0.05,lam=1,cond="eq",mode={};
-  const xs=lin(-7.5,6.5,56,544),ys=lin(-11,6,332,20),BAND=0.35;
+  const xs=lin(-7.5,7.5,56,544),ys=lin(-14,6,352,24),BAND=0.35;
   function lamWord(l){return l===0?"none":l<0.35?"weak":l<0.75?"medium":"strong";}
   function draw(){
     const vi=SX*invPhi(q),vs=sysVaR(q,lam),cEq=condQ(vi,q,lam),cMed=condQ(0,q,lam),cLe=covarLE(q,lam),pts=sample(lam);
-    const co=cond==="eq"?cEq:cLe;
+    const eq=cond==="eq",co=eq?cEq:cLe,T=ys(6),H=ys(-14)-T,L=xs(-7.5);
+    const showMed=mode.median&&eq,showDelta=mode.delta&&eq&&Math.abs(cEq-cMed)>0.05,bx=xs(BAND+1.1);
     clear(S);
-    axes(S,{xs:xs,ys:ys,x0:-7.5,x1:6.5,y0:-11,y1:6,xt:[[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"]],yt:[[-10,"−10"],[-8,"−8"],[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"]],xtitle:"bank's daily return (%)",xtitleDy:38,ytitle:"system's daily return (%)"});
+    axes(S,{xs:xs,ys:ys,x0:-7.5,x1:7.5,y0:-14,y1:6,xt:[[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"]],yt:[[-12,"−12"],[-10,"−10"],[-8,"−8"],[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"]],xtitle:"bank's daily return (%)",xtitleDy:38,ytitle:"system's daily return (%)"});
+    /* bands, dots and lines are clipped to the frame; the labels are drawn afterwards, on top */
+    E("rect",{x:L,y:T,width:xs(7.5)-L,height:H},E("clipPath",{id:"f2-clip"},E("defs",null,S)));
+    const G=E("g",{"clip-path":"url(#f2-clip)"},S);
     if(mode.band){
-      if(cond==="eq"){E("rect",{x:xs(vi-BAND),y:ys(6),width:xs(vi+BAND)-xs(vi-BAND),height:ys(-11)-ys(6),fill:"var(--ball-fill)",stroke:"var(--ball-soft)"},S);
-        TX(S,xs(vi),ys(5.2),"bank at its VaR",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"halo"});}
-      else{E("rect",{x:xs(-7.5),y:ys(6),width:xs(vi)-xs(-7.5),height:ys(-11)-ys(6),fill:"var(--ball-fill)"},S);
-        E("line",{x1:xs(vi),x2:xs(vi),y1:ys(-11),y2:ys(6),stroke:"var(--ball-soft)"},S);
-        TX(S,(xs(-7.5)+xs(vi))/2,ys(5.2),"bank at or below its VaR",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"halo"});}
+      if(eq)E("rect",{x:xs(vi-BAND),y:T,width:xs(vi+BAND)-xs(vi-BAND),height:H,fill:"var(--ball-fill)",stroke:"var(--ball-soft)"},G);
+      else{E("rect",{x:L,y:T,width:xs(vi)-L,height:H,fill:"var(--ball-fill)"},G);
+        E("line",{x1:xs(vi),x2:xs(vi),y1:T,y2:T+H,stroke:"var(--ball-soft)"},G);}
     }
-    if(mode.median){E("rect",{x:xs(-BAND),y:ys(6),width:xs(BAND)-xs(-BAND),height:ys(-11)-ys(6),fill:"var(--mag-fill)",stroke:"var(--mag)","stroke-opacity":0.5},S);
-      TX(S,xs(0),ys(5.2),"normal day",{"text-anchor":"middle",fill:"var(--mag)","font-size":"11.5",class:"halo"});}
-    pts.forEach(function(p){if(p[1]<-11||p[1]>6||p[0]<-7.5||p[0]>6.5)return;
-      const inBand=mode.covar&&(cond==="eq"?Math.abs(p[0]-vi)<=BAND:p[0]<=vi);
-      E("circle",{cx:xs(p[0]).toFixed(1),cy:ys(p[1]).toFixed(1),r:2.1,fill:inBand&&p[1]<=co?"var(--ball)":"var(--data)","fill-opacity":inBand?0.95:0.55},S);});
-    if(mode.sysvar){E("line",{x1:xs(-7.5),x2:xs(6.5),y1:ys(vs),y2:ys(vs),stroke:"var(--fn)","stroke-width":1.5,"stroke-dasharray":"7 4"},S);
-      TX(S,xs(6.4),ys(vs)-6,"VaR of the system "+pct(vs),{"text-anchor":"end",fill:"var(--fn)","font-size":"11.5",class:"halo"});}
+    if(showMed)E("rect",{x:xs(-BAND),y:T,width:xs(BAND)-xs(-BAND),height:H,fill:"var(--mag-fill)",stroke:"var(--mag)","stroke-opacity":0.5},G);
+    pts.forEach(function(p){
+      const inBand=mode.covar&&(eq?Math.abs(p[0]-vi)<=BAND:p[0]<=vi);
+      E("circle",{cx:xs(p[0]).toFixed(1),cy:ys(p[1]).toFixed(1),r:2.1,fill:inBand&&p[1]<=co?"var(--ball)":"var(--data)","fill-opacity":inBand?0.95:0.55},G);});
+    if(mode.sysvar)E("line",{x1:L,x2:xs(7.5),y1:ys(vs),y2:ys(vs),stroke:"var(--fn)","stroke-width":1.5,"stroke-dasharray":"7 4"},G);
     if(mode.covar){
-      if(cond==="eq"){E("line",{x1:xs(vi-BAND-0.35),x2:xs(vi+BAND+0.35),y1:ys(co),y2:ys(co),stroke:"var(--ball)","stroke-width":3.4,"stroke-linecap":"round"},S);}
-      else{E("line",{x1:xs(-7.5),x2:xs(vi+0.35),y1:ys(co),y2:ys(co),stroke:"var(--ball)","stroke-width":2.6,"stroke-dasharray":"8 4"},S);}
-      TX(S,xs(cond==="eq"?vi-BAND-0.45:-7.3),ys(co)+(cond==="eq"?4:18),"CoVaR "+pct(co),{"text-anchor":cond==="eq"?"end":"start",fill:"var(--ball)","font-weight":"600","font-size":"12",class:"halo"});
+      if(eq)E("line",{x1:xs(vi-BAND-0.35),x2:xs(vi+BAND+0.35),y1:ys(co),y2:ys(co),stroke:"var(--ball)","stroke-width":3.4,"stroke-linecap":"round"},G);
+      else E("line",{x1:L,x2:xs(vi+0.35),y1:ys(co),y2:ys(co),stroke:"var(--ball)","stroke-width":2.6,"stroke-dasharray":"8 4"},G);
     }
-    if(mode.median){E("line",{x1:xs(-BAND-0.35),x2:xs(BAND+0.35),y1:ys(cMed),y2:ys(cMed),stroke:"var(--mag)","stroke-width":3.4,"stroke-linecap":"round"},S);}
-    if(mode.delta&&cond==="eq"&&Math.abs(cEq-cMed)>0.05){
-      const bx=xs(BAND+1.1);
-      E("line",{x1:xs(vi+BAND+0.35),x2:bx,y1:ys(cEq),y2:ys(cEq),stroke:"var(--ball-soft)","stroke-dasharray":"2 3"},S);
-      E("line",{x1:xs(BAND+0.35),x2:bx,y1:ys(cMed),y2:ys(cMed),stroke:"var(--mag)","stroke-dasharray":"2 3"},S);
-      E("path",{d:"M"+bx+","+ys(cMed)+"V"+ys(cEq)+"M"+(bx-5)+","+ys(cMed)+"H"+(bx+5)+"M"+(bx-5)+","+ys(cEq)+"H"+(bx+5),stroke:"var(--ball)","stroke-width":2,fill:"none"},S);
-      TX(S,bx+9,(ys(cMed)+ys(cEq))/2+4,"ΔCoVaR "+pct(cEq-cMed),{fill:"var(--ball)","font-weight":"600","font-size":"12.5",class:"halo"});
+    if(showMed)E("line",{x1:xs(-BAND-0.35),x2:xs(BAND+0.35),y1:ys(cMed),y2:ys(cMed),stroke:"var(--mag)","stroke-width":3.4,"stroke-linecap":"round"},G);
+    if(showDelta){
+      E("line",{x1:xs(vi+BAND+0.35),x2:bx,y1:ys(cEq),y2:ys(cEq),stroke:"var(--ball-soft)","stroke-dasharray":"2 3"},G);
+      E("line",{x1:xs(BAND+0.35),x2:bx,y1:ys(cMed),y2:ys(cMed),stroke:"var(--mag)","stroke-dasharray":"2 3"},G);
+      E("path",{d:"M"+bx+","+ys(cMed)+"V"+ys(cEq)+"M"+(bx-5)+","+ys(cMed)+"H"+(bx+5)+"M"+(bx-5)+","+ys(cEq)+"H"+(bx+5),stroke:"var(--ball)","stroke-width":2,fill:"none"},G);
+    }
+    /* labels: each one is moved off the axis and off the dashed line when it would land on them */
+    if(mode.band)TX(S,eq?xs(vi):L+8,T+15,eq?"bank at its VaR":"bank at or below its VaR",{"text-anchor":eq?"middle":"start",fill:"var(--ball)","font-size":"11.5",class:"halo"});
+    if(showMed)TX(S,xs(0),T+15,"normal day",{"text-anchor":"middle",fill:"var(--mag)","font-size":"11.5",class:"halo"});
+    if(mode.sysvar)TX(S,xs(7.4),ys(vs)-6,"VaR of the system "+pct(vs),{"text-anchor":"end",fill:"var(--fn)","font-size":"11.5",class:"halo"});
+    if(mode.covar){
+      let lx=L+8,ly=ys(co)+17,anchor="start";                               /* at or below: under the line, at the left */
+      if(eq&&xs(vi-BAND-0.45)>=L+100){lx=xs(vi-BAND-0.45);anchor="end";      /* at its VaR: left of the bar when there is room */
+        ly=mode.sysvar&&Math.abs(ys(vs)-ys(co))<10?Math.max(ys(vs),ys(co))+16:ys(co)+4;}
+      else if(eq)lx=xs(vi+BAND+0.45);                                        /* otherwise right of the bar, under it */
+      TX(S,lx,ly,"CoVaR "+pct(co),{"text-anchor":anchor,fill:"var(--ball)","font-weight":"600","font-size":"12",class:"halo"});
+    }
+    if(showDelta){
+      let yb=(ys(cMed)+ys(cEq))/2+4;const yv=ys(vs);
+      if(mode.sysvar&&yb-11<yv+4&&yb+4>yv-19)yb=yv+16;
+      TX(S,bx+9,yb,"ΔCoVaR "+pct(cEq-cMed),{fill:"var(--ball)","font-weight":"600","font-size":"12.5",class:"halo"});
     }
     document.getElementById("f2-qout").textContent=Math.round(q*100)+"%";
     document.getElementById("f2-lamout").textContent=lamWord(lam);
     document.getElementById("f2-vari").textContent=pct(vi);
     document.getElementById("f2-vars").textContent=pct(vs);
     document.getElementById("f2-covar").textContent=mode.covar?pct(co):"–";
-    document.getElementById("f2-delta").textContent=mode.delta&&cond==="eq"?pct(cEq-cMed):"–";
+    document.getElementById("f2-delta").textContent=mode.delta&&eq?pct(cEq-cMed):"–";
   }
   function setQ(v){q=v;qs.value=Math.round(v*100);}
   function setLam(v){lam=v;ls.value=v;}
   function setCond(c){cond=c;document.getElementById("f2-eq").setAttribute("aria-pressed",c==="eq");document.getElementById("f2-le").setAttribute("aria-pressed",c==="le");}
+  /* on a phone the plot scrolls sideways: bring the part a step talks about into view (x in plot units) */
+  function reveal(x){const w=scroller.scrollWidth,c=scroller.clientWidth;if(w>c+1)scroller.scrollLeft=Math.max(0,Math.min(w-c,x*w/560));}
   const ALL={sysvar:true,band:true,covar:true,median:true,delta:true};
   qs.addEventListener("input",function(){q=+qs.value/100;mode=ALL;draw();});
   ls.addEventListener("input",function(){lam=+ls.value;mode=ALL;draw();});
   document.getElementById("f2-eq").addEventListener("click",function(){setCond("eq");mode=ALL;draw();});
   document.getElementById("f2-le").addEventListener("click",function(){setCond("le");mode=ALL;draw();});
   makeStepper("f2-steps","f2-steps-t",[
-    function(){mode={};setQ(0.05);setLam(1);setCond("eq");draw();},
-    function(){mode={sysvar:true};setQ(0.05);setLam(1);setCond("eq");draw();},
-    function(){mode={sysvar:true,band:true};setQ(0.05);setLam(1);setCond("eq");draw();},
-    function(){mode={sysvar:true,band:true,covar:true};setQ(0.05);setLam(1);setCond("eq");draw();},
-    function(){mode=ALL;setQ(0.05);setLam(1);setCond("eq");draw();},
-    function(){mode=ALL;setQ(0.05);setLam(0);setCond("eq");draw();},
-    function(){mode=ALL;setQ(0.05);setLam(1);setCond("le");draw();}
+    function(){mode={};setQ(0.05);setLam(1);setCond("eq");draw();reveal(0);},
+    function(){mode={sysvar:true};setQ(0.05);setLam(1);setCond("eq");draw();reveal(0);},
+    function(){mode={sysvar:true,band:true};setQ(0.05);setLam(1);setCond("eq");draw();reveal(0);},
+    function(){mode={sysvar:true,band:true,covar:true};setQ(0.05);setLam(1);setCond("eq");draw();reveal(0);},
+    function(){mode=ALL;setQ(0.05);setLam(1);setCond("eq");draw();reveal(xs(SX*invPhi(0.05)-BAND-0.35)-10);},
+    function(){mode=ALL;setQ(0.05);setLam(0);setCond("eq");draw();reveal(xs(SX*invPhi(0.05)-BAND-0.35)-10);},
+    function(){mode=ALL;setQ(0.05);setLam(1);setCond("le");draw();reveal(0);}
   ]);
 })();
 
@@ -667,7 +712,7 @@ function sample(lam){return Z1.map(function(z,i){const x=SX*z;return [x,mean(x,l
   const S=document.getElementById("f3-scat"),L=document.getElementById("f3-loss"),slider=document.getElementById("f3-q");
   let q=0.05,mode={};
   const pts=sample(1);
-  const xs=lin(-7.5,6.5,44,330),ys=lin(-11,6,300,16);
+  const xs=lin(-7.5,7.5,44,330),ys=lin(-14,6,300,16);
   /* linear quantile regression: iteratively reweighted least squares for the slope, exact quantile for the intercept */
   function fit(q){
     let a=0,b=0.5;
@@ -684,27 +729,31 @@ function sample(lam){return Z1.map(function(z,i){const x=SX*z;return [x,mean(x,l
     const ab=fit(q),a=ab[0],b=ab[1],vi=SX*invPhi(q),hat=a+b*vi,tru=condQ(vi,q,1);
     let below=0;
     clear(S);
-    axes(S,{xs:xs,ys:ys,x0:-7.5,x1:6.5,y0:-11,y1:6,xt:[[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"]],yt:[[-10,"−10"],[-6,"−6"],[-2,"−2"],[2,"2"]],xtitle:"bank's return (%)",xtitleDy:34});
+    axes(S,{xs:xs,ys:ys,x0:-7.5,x1:7.5,y0:-14,y1:6,xt:[[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"],[2,"2"],[4,"4"],[6,"6"]],yt:[[-12,"−12"],[-8,"−8"],[-4,"−4"],[0,"0"],[4,"4"]],xtitle:"bank's return (%)",xtitleDy:34});
     TX(S,4,10,"system's return (%)",{fill:"var(--ink)","font-size":"12"});
-    pts.forEach(function(p){const lo=p[1]<a+b*p[0];if(lo)below++;if(p[1]<-11||p[1]>6||p[0]<-7.5||p[0]>6.5)return;
-      E("circle",{cx:xs(p[0]).toFixed(1),cy:ys(p[1]).toFixed(1),r:1.9,fill:mode.line&&lo?"var(--ball)":"var(--data)","fill-opacity":mode.line&&lo?0.95:0.5},S);});
-    if(mode.truth){let d="";for(let k=0;k<=120;k++){const x=-7.5+14*k/120;d+=(k?"L":"M")+xs(x).toFixed(1)+","+ys(Math.max(-11,condQ(x,q,1))).toFixed(1);}
-      E("path",{d:d,fill:"none",stroke:"var(--mag)","stroke-width":2.2,"stroke-dasharray":"7 4"},S);}
-    if(mode.line){E("line",{x1:xs(-7.5),x2:xs(6.5),y1:ys(a+b*-7.5),y2:ys(a+b*6.5),stroke:"var(--fn)","stroke-width":2.4},S);}
+    /* dots, lines and markers are clipped to the frame */
+    E("rect",{x:xs(-7.5),y:ys(6),width:xs(7.5)-xs(-7.5),height:ys(-14)-ys(6)},E("clipPath",{id:"f3-clip"},E("defs",null,S)));
+    const G=E("g",{"clip-path":"url(#f3-clip)"},S);
+    /* the day the line passes through counts as below it, so the share is exactly q */
+    pts.forEach(function(p){const lo=p[1]<=a+b*p[0]+1e-9;if(lo)below++;
+      E("circle",{cx:xs(p[0]).toFixed(1),cy:ys(p[1]).toFixed(1),r:1.9,fill:mode.line&&lo?"var(--ball)":"var(--data)","fill-opacity":mode.line&&lo?0.95:0.5},G);});
+    if(mode.truth){let d="";for(let k=0;k<=120;k++){const x=-7.5+15*k/120;d+=(k?"L":"M")+xs(x).toFixed(1)+","+ys(condQ(x,q,1)).toFixed(1);}
+      E("path",{d:d,fill:"none",stroke:"var(--mag)","stroke-width":2.2,"stroke-dasharray":"7 4"},G);}
+    if(mode.line){E("line",{x1:xs(-7.5),x2:xs(7.5),y1:ys(a+b*-7.5),y2:ys(a+b*7.5),stroke:"var(--fn)","stroke-width":2.4},G);}
     if(mode.covar){
-      E("line",{x1:xs(vi),x2:xs(vi),y1:ys(-11),y2:ys(6),stroke:"var(--ball-soft)","stroke-dasharray":"3 3"},S);
-      TX(S,xs(vi),ys(5.3),"bank's VaR",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11",class:"halo"});
-      E("circle",{cx:xs(vi),cy:ys(hat),r:5,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1.5},S);
-      if(mode.truth)E("circle",{cx:xs(vi),cy:ys(tru),r:5,fill:"var(--mag)",stroke:"var(--surface)","stroke-width":1.5},S);
+      E("line",{x1:xs(vi),x2:xs(vi),y1:ys(-14),y2:ys(6),stroke:"var(--ball-soft)","stroke-dasharray":"3 3"},G);
+      E("circle",{cx:xs(vi),cy:ys(hat),r:5,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1.5},G);
+      if(mode.truth)E("circle",{cx:xs(vi),cy:ys(tru),r:5,fill:"var(--mag)",stroke:"var(--surface)","stroke-width":1.5},G);
+      TX(S,xs(vi),ys(6)+13,"bank's VaR",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11",class:"halo"});
     }
     /* the tilted loss */
     clear(L);
-    const ux=lin(-3,3,44,286),uy=lin(0,3,280,40);
+    const ux=lin(-3,3,44,326),uy=lin(0,3,300,40);
     axes(L,{xs:ux,ys:uy,x0:-3,x1:3,y0:0,y1:3,xt:[[-3,"−3"],[-2,"−2"],[-1,"−1"],[0,"0"],[1,"1"],[2,"2"],[3,"3"]],yt:[[0,"0"],[1,"1"],[2,"2"],[3,"3"]],xtitle:"day's distance from the line",xtitleDy:34,ytitle:"cost of the day"});
     E("path",{d:"M"+ux(-3)+","+uy(3*(1-q))+"L"+ux(0)+","+uy(0)+"L"+ux(3)+","+uy(3*q),fill:"none",stroke:"var(--fn)","stroke-width":2.6,"stroke-linejoin":"round"},L);
-    TX(L,ux(-1.8),uy(0.75),"below the line:",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"halo"});
-    TX(L,ux(-1.8),uy(0.45),(1-q).toFixed(2)+" per unit",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5","font-weight":"600",class:"halo"});
-    TX(L,ux(1.6),uy(0.55),"above: "+q.toFixed(2)+" per unit",{"text-anchor":"middle",fill:"var(--ink)","font-size":"11.5",class:"halo"});
+    TX(L,ux(-1.85),uy(0.55),"below the line:",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"halo"});
+    TX(L,ux(-1.85),uy(0.55)+15,(1-q).toFixed(2)+" per unit",{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5","font-weight":"600",class:"halo"});
+    TX(L,ux(1.5),uy(0.6),"above: "+q.toFixed(2)+" per unit",{"text-anchor":"middle",fill:"var(--ink)","font-size":"11.5",class:"halo"});
     document.getElementById("f3-qout").textContent=Math.round(q*100)+"%";
     document.getElementById("f3-line").textContent=mode.line?"y = "+minus(a.toFixed(2))+" + "+b.toFixed(2)+"·x":"–";
     document.getElementById("f3-share").textContent=mode.line?(100*below/pts.length).toFixed(1)+"%":"–";

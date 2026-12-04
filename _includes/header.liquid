@@ -2,8 +2,11 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container masthead">
-      <!-- Nameplate: vertical red plate, always the Chinese name -->
-      <a class="navbar-brand title" lang="zh" href="{% if page.lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">陈俊宇</a>
+      <!-- Name seal (always the Chinese name) and the name -->
+      <a class="navbar-brand title" href="{% if page.lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+        <span class="seal3" lang="zh" aria-hidden="true"><b>陈</b><span>俊</span><span>宇</span></span>
+        <span class="brand-name">Junyu Chen</span>
+      </a>
 
       {% capture lang_toggle %}
         {% if page.lang_url %}
@@ -14,22 +17,6 @@
           </a>
         {% endif %}
       {% endcapture %}
-
-      <div class="masthead-meta">
-        <div class="masthead-top">
-          <span class="masthead-en">JUNYU CHEN</span>
-        </div>
-
-        <!-- Dateline: places -->
-        <div class="dateline">
-          {% if page.lang == 'zh' %}
-            <span>荷兰 · 格罗宁根</span>
-            <span>中国 · 北京</span>
-          {% else %}
-            <span>Groningen, The Netherlands</span>
-            <span>Beijing, China</span>
-          {% endif %}
-        </div>
 
       <div class="navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
@@ -126,10 +113,8 @@
           {% endif %}
 
         </ul>
-        <!-- language switch at the right end of the nav row -->
+        <!-- language switch: the last link of the row -->
         {{ lang_toggle }}
-      </div>
-
       </div>
     </div>
   </nav>

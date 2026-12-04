@@ -10,6 +10,7 @@ _styles: |
 ---
 
 #### 数学族谱
+{: #mathematics-genealogy}
 
 <div class="lead-story" markdown="1">
 我的学术传承可追溯至德国数学家高斯。
@@ -24,6 +25,7 @@ _styles: |
 </div>
 
 #### 导师
+{: #advisors}
 
 - [Tom Boot](https://sites.google.com/view/tomboot)（格罗宁根大学）
     - 宏观经济预测、因果推断
@@ -35,11 +37,13 @@ _styles: |
     - 计量经济学、机器学习方法、高维统计
 
 #### 个人
+{: #personal}
 
-我和妻子张心怡（电气工程博士）拥有两只小猫。
+我和妻子 Xinyi Zhang（电气工程博士）拥有两只小猫。
 
 <img class="site-figure site-figure--portrait" src="/assets/img/cats.jpg" alt="我们的两只猫">
 
 #### 爱好
+{: #hobbies}
 
 网球，网飞韩剧 (最近喜欢)。

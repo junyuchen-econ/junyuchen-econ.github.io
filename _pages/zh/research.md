@@ -10,6 +10,7 @@ _styles: |
 ---
 
 #### 已发表
+{: #published}
 
 <div class="papers papers--lead" markdown="1">
 
@@ -24,6 +25,7 @@ _styles: |
 </div>
 
 #### 工作论文
+{: #working-papers}
 
 <div class="papers" markdown="1">
 
@@ -49,6 +51,7 @@ _styles: |
 </div>
 
 #### 正在进行中
+{: #work-in-progress}
 
 <div class="papers" markdown="1">
 

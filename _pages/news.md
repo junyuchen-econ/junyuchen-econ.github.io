@@ -12,6 +12,7 @@ _styles: |
 ---
 
 #### Upcoming
+{: #upcoming}
 
 - **January – April 2027** Research visit to the Department of Statistics and Data Science, Tsinghua University, Beijing.
 

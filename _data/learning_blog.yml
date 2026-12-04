@@ -1,6 +1,15 @@
 # Learning blog cards at the bottom of the home page (English and Chinese).
-# "fig" picks the live preview drawn by assets/js/blog-cards.js: covering, transformer or ddpm.
+# "fig" picks the live preview drawn by assets/js/blog-cards.js: biasvar, covering, transformer, ddpm or covar.
 # A new post without a preview can leave "fig" out; its card then shows text only.
+
+- url: /blog/bias-variance.html
+  fig: biasvar
+  title:
+    en: Bias and Variance
+    zh: 机器学习基础：偏差与方差（Bias–Variance）
+  text:
+    en: Why a model that is too simple and a model that is too flexible both predict badly.
+    zh: 为什么太简单的模型和太灵活的模型都预测不好。
 
 - url: /blog/covering-numbers.html
   fig: covering

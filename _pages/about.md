@@ -39,15 +39,18 @@ at the University of Groningen (RUG),<br>
 the Netherlands (NL).
 
 #### Research Interests
+{: #research-interests}
 
 Financial Econometrics and Machine Learning.
 
 #### Previous Education
+{: #previous-education}
 
 - M.Sc. in Industrial Engineering, Technical University of Berlin
 - B.Sc. in Industrial Engineering, Technical University of Berlin
 
 #### Research Visits
+{: #research-visits}
 
 - Department of Statistics and Data Science, Tsinghua University (2027)
 - School of Economics, University College London (2026)
@@ -55,6 +58,7 @@ Financial Econometrics and Machine Learning.
 - Department of Statistics, University of Chicago (2025)
 
 #### Languages
+{: #languages}
 
 English (full professional proficiency), German (full professional proficiency), Chinese (native)
 

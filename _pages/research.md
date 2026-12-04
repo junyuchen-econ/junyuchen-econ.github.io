@@ -11,6 +11,7 @@ _styles: |
 ---
 
 #### Published
+{: #published}
 
 <div class="papers papers--lead" markdown="1">
 
@@ -24,6 +25,7 @@ _styles: |
 </div>
 
 #### Working Papers
+{: #working-papers}
 
 <div class="papers" markdown="1">
 
@@ -46,6 +48,7 @@ _styles: |
 </div>
 
 #### Work in Progress
+{: #work-in-progress}
 
 <div class="papers" markdown="1">
 
