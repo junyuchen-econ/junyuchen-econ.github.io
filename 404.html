@@ -560,6 +560,50 @@
         font-size: clamp(1.05rem, 1.8vw, 1.25rem);
       }
 
+      /* News photos: a framed plate under the item with a small italic cutline;
+         .news-photo--pair sets two photos side by side */
+      .page-news .news-photo {
+        margin: 0.6rem 0 0.15rem;
+      }
+
+      .page-news .news-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--ink-rule);
+        padding: 3px;
+        background: var(--paper-color);
+      }
+
+      .page-news .news-photo--small {
+        max-width: 20rem;
+      }
+
+      .page-news .news-photo--pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .page-news .news-photo--pair figcaption {
+        grid-column: 1 / -1;
+      }
+
+      .page-news .news-photo figcaption {
+        margin-top: 0.3rem;
+        font-family: var(--font-serif);
+        font-size: 0.8rem;
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1.45;
+        color: var(--global-text-color-light);
+      }
+
+      .page-news .news-photo figcaption:lang(zh) {
+        font-family: var(--font-cjk);
+        font-style: normal;
+      }
+
       /* Front page of 其他链接: the genealogy story, headline on the left, family tree on the right */
       .lead-story {
         display: grid;
@@ -632,6 +676,11 @@
 
         .page-news .container[role="main"] h4 {
           column-span: all;
+        }
+
+        /* photos under a full-width headline stay small rather than spanning the page */
+        .page-news li.headline.wide .news-photo {
+          max-width: 40rem;
         }
 
         .page-links .post > article {
