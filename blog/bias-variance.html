@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bias and Variance</title>
+<meta name="description" content="An interactive, intuitive guide to the bias-variance decomposition: why a model that is too simple and a model that is too flexible both predict badly, shown by fitting step functions to noisy data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code","template"]}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: an essay column (about 66ch) with a margin rail for side notes on wide screens;
+   each interactive plate breaks out to the full width, figures on the left and a step-by-step walkthrough on the right.
+   Colour roles are fixed across the whole post, printed in the site's inks: data and noise = grey,
+   the true curve and a single fit = black ink, the average fit and bias = red, the spread of the fits and variance = gold. */
+:root{
+  --bg:#f9f7f2; --surface:#fdfcf9; --ink:#1c1917; --muted:#463f37; --rule:#d6cfc0; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
+  --fn:#1d1a16; --fn-soft:rgba(29,26,22,.18);
+  --ball:#a8751a; --ball-fill:rgba(168,117,26,.10); --ball-soft:rgba(168,117,26,.5);
+  --mag:#b22a1f; --mag-fill:rgba(178,42,31,.12);
+  --data:#8a8275; --accent:#b22a1f; --accent-soft:rgba(178,42,31,.16);
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;   /* titles only */
+  --sans:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* text, labels, figures */
+  --mono:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* numbers: the text face, with tabular figures */
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#191813; --surface:#211f1a; --ink:#ece6d8; --muted:#a39d92; --rule:#38352d; --grid:#2a2822; --line:rgba(140,170,230,.08); --shade:rgba(228,233,239,.05);
+  --fn:#ece6d8; --fn-soft:rgba(236,230,216,.22);
+  --ball:#d9a64a; --ball-fill:rgba(217,166,74,.14); --ball-soft:rgba(217,166,74,.6);
+  --mag:#e8705f; --mag-fill:rgba(232,112,95,.15);
+  --data:#9a9284; --accent:#e8705f; --accent-soft:rgba(232,112,95,.2);
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#191813; --surface:#211f1a; --ink:#ece6d8; --muted:#a39d92; --rule:#38352d; --grid:#2a2822; --line:rgba(140,170,230,.08); --shade:rgba(228,233,239,.05);
+  --fn:#ece6d8; --fn-soft:rgba(236,230,216,.22);
+  --ball:#d9a64a; --ball-fill:rgba(217,166,74,.14); --ball-soft:rgba(217,166,74,.6);
+  --mag:#e8705f; --mag-fill:rgba(232,112,95,.15);
+  --data:#9a9284; --accent:#e8705f; --accent-soft:rgba(232,112,95,.2);
+  color-scheme:dark; }
+
+[hidden]{display:none!important;}
+/* plain paper, the same as the main site */
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
+.page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 80px;display:grid;gap:56px;}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+
+/* masthead */
+.masthead{display:grid;gap:16px;max-width:780px;}
+.eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0;}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.4vw,54px);line-height:1.08;letter-spacing:-.012em;margin:0;text-wrap:balance;}
+.byline{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;}
+.back{justify-self:start;margin-bottom:8px;font-family:var(--sans);font-size:13.5px;color:var(--muted);text-decoration:none;}
+.back:hover{color:var(--accent);text-decoration:underline;}
+
+/* essay rows: prose + side note */
+.part{display:grid;gap:30px;scroll-margin-top:24px;}
+.row{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);column-gap:52px;row-gap:18px;align-items:start;}
+.prose{display:grid;gap:18px;min-width:0;}
+.prose p{margin:0;}
+.side{font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--muted);border-top:2px solid var(--accent);padding-top:10px;display:grid;gap:8px;min-width:0;max-width:340px;}
+.side p{margin:0;}
+.side b{color:var(--ink);font-weight:600;}
+@media (max-width:1000px){
+  .row{grid-template-columns:minmax(0,1fr);}
+  .side{max-width:680px;border-top:0;border-left:2px solid var(--accent);padding:2px 0 2px 14px;}
+}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.4vw,34px);line-height:1.18;letter-spacing:-.006em;margin:0;text-wrap:balance;display:flex;gap:14px;align-items:baseline;}
+h2 .num{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px;line-height:1.6;transform:translateY(-4px);}
+h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
+.mjx-d{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:center;max-width:100%;}
+.mjx-d svg{max-width:none;}
+.mjx-d mjx-container[display="true"]{margin:0!important;}
+.prose ol,.prose ul{margin:0;padding-left:1.3em;display:grid;gap:10px;}
+
+/* plates */
+.plate{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:18px;display:grid;gap:16px;}
+.plate-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans);}
+.plate-title{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);}
+.plate-hint{font-size:12.5px;color:var(--muted);}
+.lab{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:20px;align-items:start;}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr);}}
+.figs{display:grid;gap:14px;min-width:0;}
+.pair{display:grid;grid-template-columns:minmax(0,340fr) minmax(0,300fr);gap:14px;align-items:end;}
+@media (max-width:560px){.pair{grid-template-columns:minmax(0,1fr);}}
+.fig{display:grid;gap:4px;min-width:0;}
+.fig-cap{font-family:var(--sans);font-size:12.5px;line-height:1.45;color:var(--muted);}
+.fig-cap b{color:var(--ink);font-weight:600;}
+svg.plot{display:block;}
+.fig svg.plot{width:100%;height:auto;overflow:visible;}
+svg text{font-family:var(--sans);}
+svg .mono{font-family:var(--mono);}
+svg .it{font-family:var(--sans);font-style:italic;}
+svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--sans);font-size:12.5px;color:var(--muted);}
+.key>span{display:inline-flex;align-items:center;gap:6px;}
+.key i{display:inline-block;width:18px;height:0;border-top:2.5px solid currentColor;}
+.key i.dash{border-top-style:dashed;}
+.key i.dot{width:8px;height:8px;border:0;border-radius:50%;background:currentColor;}
+.key i.ring{width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;}
+.key i.sq{width:11px;height:11px;border:1.5px solid currentColor;background:var(--mag-fill);}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-family:var(--sans);font-size:13.5px;padding-top:12px;border-top:1px solid var(--rule);}
+.ctl{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}
+.ctl input[type=range]{width:150px;max-width:44vw;accent-color:var(--accent);}
+.ctl input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0;}
+.ctl output{font-family:var(--mono);font-size:13px;min-width:4.6em;font-variant-numeric:tabular-nums;}
+.readout{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:13.5px;}
+.readout b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;}
+.c-fn{color:var(--fn);} .c-ball{color:var(--ball);} .c-mag{color:var(--mag);} .c-data{color:var(--data);} .c-ink{color:var(--ink);}
+@media (max-width:560px){
+  .ctl{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;}
+  .ctl>label,.ctl>span:first-child{grid-column:1/-1;}
+  .ctl input[type=range]{width:100%;max-width:none;}
+  .ctl.check,.ctl.btns{display:flex;}
+}
+
+/* walkthrough */
+.steps{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start;}
+@media (min-width:901px){.steps{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));}}
+.steps-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--sans);}
+.steps-count{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em;}
+.dots{display:flex;gap:6px;flex-wrap:wrap;}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer;}
+.dots button[aria-current="step"]{background:var(--accent);border-color:var(--accent);}
+.steps h4{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;margin:0;text-wrap:balance;}
+.steps .body{display:grid;gap:10px;font-size:16.5px;line-height:1.58;min-width:0;}
+.steps .body p{margin:0;}
+.steps .mjx-d{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;}
+.nav{display:flex;gap:8px;font-family:var(--sans);}
+.btn{font:inherit;font-size:13.5px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:5px;padding:6px 14px;cursor:pointer;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+.btn:disabled{opacity:.4;cursor:default;}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Phones and tablets. The walkthrough stays at the bottom of the screen while its figure is in
+   view, so the change each step makes can be seen; anything that scrolls sideways shows a soft
+   shadow on the side where more is hidden. */
+@media (max-width:900px){
+  .steps{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;max-height:44vh;overflow-y:auto;padding:12px 14px;gap:8px;box-shadow:0 -8px 26px rgba(0,0,0,.14);}
+  .steps h4{font-size:19px;}
+  .steps .body{font-size:15.5px;line-height:1.5;}
+}
+.hscroll,.mjx-d{
+  background:
+    linear-gradient(to right,var(--scroll-bg,var(--surface)) 30%,transparent) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--scroll-bg,var(--surface)) 30%,transparent) right center/36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll;
+}
+.prose .mjx-d{--scroll-bg:var(--bg);}
+
+/* closing */
+.summary{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;display:grid;gap:12px;max-width:760px;}
+.summary h2{font-size:clamp(23px,2.8vw,28px);}
+.summary p{margin:0;}
+footer{font-family:var(--sans);font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;max-width:760px;display:grid;gap:6px;}
+footer p{margin:0;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <a class="back" id="back-link" href="/#learning-blog">← Back to the Learning Blog</a>
+  <script>(function(){try{if(/\/zh\//.test(document.referrer)){var a=document.getElementById("back-link");a.href="/zh/#%E5%AD%A6%E4%B9%A0%E5%8D%9A%E5%AE%A2";a.textContent="← 返回学习博客";}}catch(e){}})();</script>
+  <p class="eyebrow">Statistical learning theory</p>
+  <h1>Bias and variance</h1>
+  <p class="byline"><span>Junyu Chen</span><span>4 December 2026</span></p>
+</header>
+
+<section class="part" aria-labelledby="mot-title">
+  <div class="row">
+    <div class="prose">
+      <h2 id="mot-title">A motivating example</h2>
+      <p>Suppose we want to predict tomorrow's return of the financial system from what we know today. We collect past days, fit a model to them, and use the fit to predict.</p>
+      <p>How good will the prediction be? A model that is too simple cannot follow the pattern in the data. A model that is too flexible follows the data too closely, noise included, and would look quite different if we had collected other days. Both predict badly, for two different reasons. The names of the two reasons are <b>bias</b> and <b>variance</b>.</p>
+      <p>This post shows what the two words mean and why the error of a prediction splits neatly into them. It is also the groundwork for the <a href="covering-numbers.html">post on covering numbers</a>, which uses the same example.</p>
+      <h3>The setup</h3>
+      <p>Each day we see an input \(x\), a number between 0 and 1, and an outcome \(y\). The outcome is a true curve plus noise:</p>
+      <div class="mjx-d">\[ y=f^*(x)+\text{noise}. \]</div>
+      <p>Here \(f^*\) is the true curve, which we do not know, and the noise is the part of \(y\) that nobody can predict: it is zero on average and its typical size is measured by its variance \(\sigma^2\). We observe \(T\) days and use them to draw our own curve, the fit, written \(\hat f\).</p>
+      <p>In the figures the true curve is one wave of a sine, \(T=30\), and the fit is a <i>step function</i> with \(K\) steps: cut the range of \(x\) into \(K\) equal pieces, and in each piece predict the average of the outcomes seen there. The number of steps \(K\) says how flexible the model is.</p>
+    </div>
+    <aside class="side">
+      <p><b>Why step functions?</b> They are about the simplest flexible model there is, and everything can be worked out exactly. The lessons carry over to regressions with many variables, trees and neural networks.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================== PART 1 ======================== -->
+<section class="part" id="s1">
+  <div class="row">
+    <div class="prose">
+      <h2><span class="num">1</span>Many data sets, many fits</h2>
+      <p>The key idea is a thought experiment. Our 30 days are one draw of data. Had we collected 30 other days, the noise would have been different, and so would the fit. So imagine drawing the data again and again, and fitting the model each time. Figure 1 does this forty times.</p>
+      <p>Two things can then be asked about the forty fits. Where do they lie <i>on average</i>? And how much do they <i>differ from one another</i>?</p>
+    </div>
+    <aside class="side">
+      <p><b>We only ever get one data set.</b> The other thirty-nine are imagined. They are what lets us speak about the fit we happened to get: was it a typical one, and how far off is a typical one?</p>
+    </aside>
+  </div>
+
+  <figure class="plate" aria-labelledby="f1-title">
+    <div class="plate-head"><span class="plate-title" id="f1-title">Figure 1 · The same truth, many data sets</span><span class="plate-hint">Use the walkthrough, or drag the slider</span></div>
+    <div class="lab">
+      <div class="figs">
+        <div class="fig">
+          <div class="key"><span class="c-fn"><i class="dash"></i><span>true curve</span></span><span class="c-data"><i class="dot"></i><span>one data set</span></span><span class="c-fn"><i></i><span>its fit</span></span><span class="c-data"><i></i><span>fits to other data sets</span></span><span class="c-mag"><i></i><span>average fit</span></span><span class="c-ball"><i class="sq" style="background:var(--ball-fill)"></i><span>spread of the fits</span></span></div>
+          <svg id="f1-main" class="plot" viewBox="0 0 560 320" role="img" aria-label="Step functions fitted to many data sets drawn from the same sine curve, with their average and their spread"></svg>
+        </div>
+        <div class="controls">
+          <div class="ctl"><label for="f1-k">Number of steps <span style="font-style:italic;font-family:var(--sans)">K</span></label><input id="f1-k" type="range" min="1" max="30" step="1" value="5"><output id="f1-kout" for="f1-k">5</output></div>
+          <div class="ctl check"><input id="f1-all" type="checkbox"><label for="f1-all">show all 40 fits</label></div>
+          <div class="ctl btns"><button id="f1-new" class="btn" type="button">Draw new data</button></div>
+        </div>
+        <div class="readout">
+          <span>bias² = <b id="f1-b" class="c-mag"></b></span>
+          <span>variance = <b id="f1-v" class="c-ball"></b></span>
+          <span>noise σ² = <b class="c-data">0.090</b></span>
+          <span>expected error = <b id="f1-e" class="c-ink"></b></span>
+        </div>
+        <p class="fig-cap">Bias² and variance are averages over all values of x. They are exact, not estimated from the forty fits.</p>
+      </div>
+      <div class="steps" id="f1-steps"></div>
+    </div>
+  </figure>
+
+  <template id="f1-steps-t">
+    <div class="step" data-title="One data set, one fit">
+      <p>The dots are 30 days of data: the true curve (dashed) plus noise. The black line is the fit with five steps. Each step is the average of the dots above it.</p>
+    </div>
+    <div class="step" data-title="Other data, another fit">
+      <p>Now draw 30 other days from the same true curve. The noise is different, so the dots moved, and the fit moved with them. The grey line is the fit from before.</p>
+      <p>Nothing about the truth changed. Only our luck did.</p>
+    </div>
+    <div class="step" data-title="Forty data sets">
+      <p>Repeat this forty times. Each grey line is the fit to one data set.</p>
+      <p>The strip on the right looks at a single input, \(x=0.25\): each dot is what one of the forty fits predicts there.</p>
+    </div>
+    <div class="step" data-title="Bias: the average fit misses">
+      <p>The red line is the average of the fits. With five steps it cannot bend like the true curve, so it misses it; the shaded area shows by how much.</p>
+      <p>This gap is the <b>bias</b>. It is the error the model makes even with the noise averaged away. At \(x=0.25\) the truth is 0.60, and the fits average 0.54.</p>
+    </div>
+    <div class="step" data-title="Variance: the fits scatter">
+      <p>No single fit equals the average. Each one lands above or below it, depending on the noise in its data. The gold band shows how far a typical fit lies from the average.</p>
+      <p>The size of this scatter is the <b>variance</b>. It is the error that comes from having only 30 noisy days.</p>
+    </div>
+    <div class="step" data-title="Too simple: K = 1">
+      <p>With one step the model is a flat line. The forty fits almost agree, so the variance is tiny. But they agree on the wrong answer: the average is far from the true curve, so the bias is large.</p>
+    </div>
+    <div class="step" data-title="Too flexible: K = 20">
+      <p>With twenty steps the average fit follows the true curve closely, so the bias is small. But each step now rests on only one or two days, so a single fit jumps up and down with the noise. The variance is large.</p>
+      <p>Drag the slider to see the two change places.</p>
+    </div>
+  </template>
+</section>
+
+<!-- ======================== PART 2 ======================== -->
+<section class="part" id="s2">
+  <div class="row">
+    <div class="prose">
+      <h2><span class="num">2</span>The error splits into three parts</h2>
+      <p>Pick an input \(x\) and ask how wrong the prediction \(\hat f(x)\) is for a new day's outcome \(y\). Write \(\bar f(x)\) for the average fit, the red line of Figure 1. The error can be cut into three pieces:</p>
+      <div class="mjx-d">\[ \begin{aligned} y-\hat f(x)={}&\underbrace{y-f^*(x)}_{\text{noise}}+\underbrace{f^*(x)-\bar f(x)}_{\text{bias}}\\ &{}+\underbrace{\bar f(x)-\hat f(x)}_{\text{scatter of the fit}}. \end{aligned} \]</div>
+      <p>The first piece is the noise of the new day. The second is how far the average fit lies from the truth; it is a fixed number. The third is how far the fit we happened to get lies from the average fit.</p>
+      <p>We measure the error by its square, averaged over everything that is random: the noise of the new day and the data set we happened to draw. Squaring a sum of three pieces gives their three squares plus cross terms. Here the cross terms average to zero, because the noise and the scatter are each zero on average and have nothing to do with each other. What is left is</p>
+      <div class="mjx-d">\[ \begin{aligned} \underbrace{\mathbb E\bigl[(y-\hat f(x))^2\bigr]}_{\text{expected error}}={}&\underbrace{\sigma^2}_{\text{noise}}+\underbrace{\bigl(\bar f(x)-f^*(x)\bigr)^2}_{\text{bias}^2}\\ &{}+\underbrace{\mathbb E\bigl[(\hat f(x)-\bar f(x))^2\bigr]}_{\text{variance}}. \end{aligned} \]</div>
+      <p>The symbol \(\mathbb E\) means "on average". In words: <b>expected error = noise + bias² + variance</b>. This is the bias–variance decomposition. The readout under Figure 1 shows the three numbers and their sum.</p>
+      <p>For step functions the two parts are easy to work out. A step is an average of the days that fall in it. So on average it equals the average of the true curve over that piece, which is not the true curve itself: that is the bias. And an average of \(n\) noisy days has variance \(\sigma^2/n\): the fewer days in a step, the more it scatters.</p>
+    </div>
+    <aside class="side">
+      <p><b>Why squares?</b> Errors above and below would cancel if we simply averaged them. Squaring makes every error count, and it is what makes the three parts add up so cleanly.</p>
+      <p><b>The noise is a floor.</b> No model can predict the noise of a day it has not seen, so the expected error can never fall below \(\sigma^2\). Only bias and variance are in our hands.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================== PART 3 ======================== -->
+<section class="part" id="s3">
+  <div class="row">
+    <div class="prose">
+      <h2><span class="num">3</span>The trade-off</h2>
+      <p>Bias and variance pull in opposite directions. Making the model more flexible lowers the bias and raises the variance. Figure 2 shows the three parts for every number of steps, stacked on top of each other, so the top edge is the expected error.</p>
+    </div>
+  </div>
+
+  <figure class="plate" aria-labelledby="f2-title">
+    <div class="plate-head"><span class="plate-title" id="f2-title">Figure 2 · Noise, bias and variance for every K</span><span class="plate-hint">Use the walkthrough, or drag the sliders</span></div>
+    <div class="lab">
+      <div class="figs">
+        <div class="fig">
+          <div class="key"><span class="c-data"><i class="sq" style="background:rgba(138,130,117,.22)"></i><span>noise</span></span><span class="c-mag"><i class="sq" style="background:var(--mag-fill)"></i><span>bias²</span></span><span class="c-ball"><i class="sq" style="background:var(--ball-fill)"></i><span>variance</span></span><span class="c-fn"><i></i><span>expected error (the sum)</span></span></div>
+          <svg id="f2-main" class="plot" viewBox="0 0 560 320" role="img" aria-label="Noise, squared bias and variance stacked, against the number of steps K"></svg>
+        </div>
+        <div class="controls">
+          <div class="ctl"><label for="f2-k">Number of steps <span style="font-style:italic;font-family:var(--sans)">K</span></label><input id="f2-k" type="range" min="1" max="30" step="1" value="5"><output id="f2-kout" for="f2-k">5</output></div>
+          <div class="ctl"><label for="f2-t">Days of data <span style="font-style:italic;font-family:var(--sans)">T</span></label><input id="f2-t" type="range" min="0" max="3" step="1" value="0"><output id="f2-tout" for="f2-t">30</output></div>
+        </div>
+        <div class="readout">
+          <span>bias² = <b id="f2-b" class="c-mag"></b></span>
+          <span>variance = <b id="f2-v" class="c-ball"></b></span>
+          <span>expected error = <b id="f2-e" class="c-ink"></b></span>
+          <span>best K = <b id="f2-best" class="c-ink"></b></span>
+        </div>
+      </div>
+      <div class="steps" id="f2-steps"></div>
+    </div>
+  </figure>
+
+  <template id="f2-steps-t">
+    <div class="step" data-title="Three layers">
+      <p>For each number of steps \(K\), the chart stacks the three parts of the expected error: noise at the bottom, then bias², then variance. The black line on top is their sum.</p>
+      <p>The vertical line marks the \(K\) chosen with the slider.</p>
+    </div>
+    <div class="step" data-title="Noise: the floor">
+      <p>The noise layer is the same for every \(K\). It is the part of tomorrow that nobody can predict, so no choice of model removes it.</p>
+    </div>
+    <div class="step" data-title="Bias falls">
+      <p>The bias layer is thick on the left and thin on the right. More steps let the average fit follow the true curve more closely.</p>
+      <p>It does not fall at every single step, because the pieces move when \(K\) changes: two steps happen to suit this curve better than three.</p>
+    </div>
+    <div class="step" data-title="Variance rises">
+      <p>The variance layer grows steadily. With \(K\) steps each one rests on about \(T/K\) days, so its variance is about</p>
+      <div class="mjx-d">\[ \frac{\sigma^2}{T/K}=\sigma^2\,\frac{K}{T}. \]</div>
+      <p>Twice as many steps, twice the variance.</p>
+    </div>
+    <div class="step" data-title="The best K">
+      <p>The sum is high on the left, where bias dominates, and high on the right, where variance does. In between there is a lowest point, marked by the ring: \(K=7\).</p>
+      <p>The best model is not the one with the least bias. It is the one where bias and variance are in balance.</p>
+    </div>
+    <div class="step" data-title="More data">
+      <p>Now there are 120 days instead of 30. The bias layer has not changed: more data does not make a step function bend. The variance layer is four times thinner, because each step rests on four times as many days.</p>
+      <p>So the lowest point moves to the right, to \(K=12\). The more data we have, the more flexible a model we can afford.</p>
+    </div>
+  </template>
+
+  <div class="row">
+    <div class="prose">
+      <p>Two lessons are worth keeping. First, a model should be judged by bias and variance together, and neither can be read off the fit to the data we have: a very flexible model fits the past days perfectly and still predicts badly. Second, the variance behaves like</p>
+      <div class="mjx-d">\[ \text{variance}\approx\sigma^2\times\frac{\text{number of things the model has to learn}}{\text{number of days of data}}, \]</div>
+      <p>which for step functions is \(\sigma^2K/T\). Learning more things from the same data costs variance; more data pays for it.</p>
+    </div>
+    <aside class="side">
+      <p><b>Choosing K in practice.</b> We do not know the true curve, so we cannot draw Figure 2. Instead we hold back some days, fit on the rest, and pick the \(K\) that predicts the held-back days best. This is called validation.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================== PART 4 ======================== -->
+<section class="part" id="s4">
+  <div class="row">
+    <div class="prose">
+      <h2><span class="num">4</span>From here to covering numbers</h2>
+      <p>For step functions we could count: \(K\) heights to learn, so the variance is about \(\sigma^2K/T\). For a deep neural network this counting fails. A network may have millions of weights, far more than there are days of data, and still predict well. The number of weights is the wrong measure of how much it has to learn.</p>
+      <p>The <a href="covering-numbers.html">post on covering numbers</a> picks up exactly here. It splits the error in the same way, under two other names:</p>
+      <ul>
+        <li>the <b>approximation error</b> is how close the best function the model can produce comes to the truth. This is the bias;</li>
+        <li>the <b>estimation error</b> is the price of having to pick that function from noisy data. This is the variance.</li>
+      </ul>
+      <p>It then replaces "number of things to learn" by a better count, the covering number \(N\): the number of really different functions the model can produce. The variance term \(\sigma^2K/T\) of this post becomes \(\log N/T\) there. For step functions the two agree, because \(\log N\) grows in proportion to \(K\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="summary" aria-labelledby="sum-title">
+  <h2 id="sum-title">In short</h2>
+  <p>A fit depends on the data we happened to draw. Imagine drawing the data many times: the bias is how far the average fit lies from the truth, and the variance is how much the fits scatter around their average. The expected squared error of a prediction is noise + bias² + variance. A simple model has large bias and small variance, a flexible one the reverse, and the best model balances the two. More data lowers the variance but not the bias, so with more data a more flexible model becomes the better choice.</p>
+</section>
+
+<footer>
+  <p>The figures use the true curve 0.6·sin(2πx), noise with standard deviation 0.3 (so σ² = 0.09) and inputs spread evenly between 0 and 1. A fit with K steps predicts, in each of K equal pieces, the average of the outcomes observed there. Bias², variance and expected error are averages over all inputs x and are computed exactly from these formulas; the forty fits in Figure 1 are simulated.</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);let st="";if(attrs)for(const k in attrs){const v=String(attrs[k]);if((k==="fill"||k==="stroke")&&v.indexOf("var(")>=0)st+=k+":"+v+";";else e.setAttribute(k,v);}if(st)e.setAttribute("style",st);if(parent)parent.appendChild(e);return e;}
+function TX(parent,x,y,txt,attrs){const t=E("text",Object.assign({x:x,y:y,fill:"var(--muted)","font-size":"11.5"},attrs||{}),parent);t.textContent=txt;return t;}
+function lin(d0,d1,r0,r1){return function(v){return r0+(v-d0)/(d1-d0)*(r1-r0);};}
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+function minus(s){return String(s).replace(/-/g,"−");}
+function f2(v){return minus(v.toFixed(2));}
+function vec(v){return "("+f2(v[0])+", "+f2(v[1])+")";}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(rng){let u=0,v=0;while(u===0)u=rng();while(v===0)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function marker(defs,id,col){const m=E("marker",{id:id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:8,markerHeight:8,markerUnits:"userSpaceOnUse",orient:"auto-start-reverse"},defs);E("path",{d:"M0,0L10,5L0,10z",fill:col},m);}
+
+/* axes: frame, grid, ticks and titles from one pair of scales */
+function axes(svg,o){
+  const X0=o.xs(o.x0),X1=o.xs(o.x1),Y0=o.ys(o.y0),Y1=o.ys(o.y1);
+  (o.yt||[]).forEach(function(t){E("line",{x1:X0,x2:X1,y1:o.ys(t[0]),y2:o.ys(t[0]),stroke:"var(--grid)"},svg);});
+  (o.xt||[]).forEach(function(t){E("line",{x1:o.xs(t[0]),x2:o.xs(t[0]),y1:Y0,y2:Y1,stroke:"var(--grid)"},svg);});
+  E("line",{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:"var(--muted)"},svg);
+  E("line",{x1:X0,x2:X0,y1:Y0,y2:Y1,stroke:"var(--muted)"},svg);
+  (o.xt||[]).forEach(function(t){E("line",{x1:o.xs(t[0]),x2:o.xs(t[0]),y1:Y0,y2:Y0+5,stroke:"var(--muted)"},svg);TX(svg,o.xs(t[0]),Y0+18,t[1],{"text-anchor":"middle",class:"mono","font-size":"11"});});
+  (o.yt||[]).forEach(function(t){E("line",{x1:X0-5,x2:X0,y1:o.ys(t[0]),y2:o.ys(t[0]),stroke:"var(--muted)"},svg);TX(svg,X0-8,o.ys(t[0])+4,t[1],{"text-anchor":"end",class:"mono","font-size":"11"});});
+  if(o.xtitle)TX(svg,(X0+X1)/2,Y0+(o.xtitleDy||36),o.xtitle,{"text-anchor":"middle",fill:"var(--ink)","font-size":"12"});
+  if(o.ytitle)TX(svg,4,Y1-12,o.ytitle,{"text-anchor":"start",fill:"var(--ink)","font-size":"12"});
+}
+
+/* typeset maths that a step inserts after MathJax has started */
+function typeset(el){const M=window.MathJax;if(M&&M.typesetPromise&&M.startup&&M.startup.promise){M.startup.promise.then(function(){return M.typesetPromise([el]);}).catch(function(){});}}
+
+/* stepper: reads its steps from a <template>, calls apply(i) on every change */
+function makeStepper(rootId,tplId,applies){
+  const root=document.getElementById(rootId);
+  const steps=Array.from(document.getElementById(tplId).content.querySelectorAll(".step"));
+  let i=0;
+  root.innerHTML='<div class="steps-top"><span class="steps-count"></span><div class="dots"></div></div><h4></h4><div class="body"></div><div class="nav"><button class="btn prev" type="button">Previous</button><button class="btn primary next" type="button">Next</button></div>';
+  const cnt=root.querySelector(".steps-count"),dots=root.querySelector(".dots"),h=root.querySelector("h4"),body=root.querySelector(".body"),prev=root.querySelector(".prev"),next=root.querySelector(".next");
+  steps.forEach(function(s,k){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Step "+(k+1)+": "+s.dataset.title);b.addEventListener("click",function(){go(k);});dots.appendChild(b);});
+  function go(k){
+    i=Math.max(0,Math.min(steps.length-1,k));const s=steps[i];
+    cnt.textContent="Step "+(i+1)+" of "+steps.length;h.textContent=s.dataset.title;
+    body.replaceChildren.apply(body,Array.from(s.childNodes).map(function(n){return n.cloneNode(true);}));
+    typeset(body);
+    Array.from(dots.children).forEach(function(b,j){if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+    prev.disabled=i===0;next.disabled=i===steps.length-1;applies[i]();
+  }
+  prev.addEventListener("click",function(){go(i-1);});next.addEventListener("click",function(){go(i+1);});
+  go(0);
+}
+
+/* =================== the example: one wave of a sine seen through noise, fitted by K steps =================== */
+const SIG=0.3,S2=SIG*SIG;
+function truth(x){return 0.6*Math.sin(2*Math.PI*x);}
+function design(T){const xs=[];for(let i=0;i<T;i++)xs.push((i+0.5)/T);return xs;}
+function binOf(x,K){return Math.min(K-1,Math.floor(x*K+1e-9));}
+function f3(v){return minus(v.toFixed(3));}
+/* Exact mean and variance of a fit with K steps on T evenly spread days. A step is the average of the
+   days in its piece, so its mean is the average of the true curve there and its variance is s2 / (days in the piece).
+   bias2 and variance are averaged over all inputs x in [0,1]. */
+function exact(K,T){
+  const n=new Array(K).fill(0),m=new Array(K).fill(0);
+  design(T).forEach(function(x){const k=binOf(x,K);n[k]++;m[k]+=truth(x);});
+  for(let k=0;k<K;k++)m[k]/=n[k];
+  let b=0;const G=2000;for(let i=0;i<G;i++){const x=(i+0.5)/G,e=m[binOf(x,K)]-truth(x);b+=e*e;}
+  let v=0;for(let k=0;k<K;k++)v+=S2/n[k];
+  return {n:n,mean:m,bias2:b/G,variance:v/K};
+}
+/* path of a step function with heights v over [0,1] */
+function stepPath(v,sx,sy){const K=v.length;let d="";for(let k=0;k<K;k++){d+=(k?"L":"M")+sx(k/K).toFixed(1)+","+sy(v[k]).toFixed(1)+"L"+sx((k+1)/K).toFixed(1)+","+sy(v[k]).toFixed(1);}return d;}
+function truthPath(sx,sy){let d="";for(let i=0;i<=200;i++){const x=i/200;d+=(i?"L":"M")+sx(x).toFixed(1)+","+sy(truth(x)).toFixed(1);}return d;}
+
+/* On phones each figure is redrawn on a narrower canvas, so its labels stay readable without scrolling sideways */
+const NARROW=window.matchMedia("(max-width:560px)");
+
+/* =================== FIGURE 1: many data sets, many fits =================== */
+(function(){
+  const T=30,R=40,X0=0.25,XS=design(T);
+  const S=document.getElementById("f1-main"),slider=document.getElementById("f1-k"),kout=document.getElementById("f1-kout"),
+        chk=document.getElementById("f1-all"),btn=document.getElementById("f1-new");
+  let sx,sy,px,G;
+  function geom(){
+    G=NARROW.matches?{vb:"0 0 360 300",x0:38,x1:238,y0:262,y1:18,sa:270,sl:274,sr:354,dx0:284,dx1:344,xt:[[0,"0"],[0.5,"0.5"],[1,"1"]]}
+                    :{vb:"0 0 560 320",x0:46,x1:404,y0:286,y1:18,sa:448,sl:450,sr:546,dx0:458,dx1:538,xt:[[0,"0"],[0.25,"0.25"],[0.5,"0.5"],[0.75,"0.75"],[1,"1"]]};
+    S.setAttribute("viewBox",G.vb);sx=lin(0,1,G.x0,G.x1);sy=lin(-1.5,1.5,G.y0,G.y1);px=lin(0,1,G.dx0,G.dx1);
+  }
+  let K=5,seed=20261204,Y=[],JIT=[],mode={cur:0,ghost:false,all:false,avg:false,band:false};
+  function sample(){const rng=mulberry32(seed);Y=[];JIT=[];for(let r=0;r<R;r++){Y.push(XS.map(function(x){return truth(x)+SIG*gauss(rng);}));JIT.push(rng());}}
+  function fit(y){const s=new Array(K).fill(0),c=new Array(K).fill(0);XS.forEach(function(x,i){const k=binOf(x,K);s[k]+=y[i];c[k]++;});return s.map(function(z,k){return z/c[k];});}
+  function clampY(v){return Math.max(-1.5,Math.min(1.5,v));}
+  function draw(){
+    const ex=exact(K,T),fits=Y.map(fit),k0=binOf(X0,K),sd=ex.n.map(function(n){return Math.sqrt(S2/n);});
+    geom();clear(S);
+    axes(S,{xs:sx,ys:sy,x0:0,x1:1,y0:-1.5,y1:1.5,xt:G.xt,yt:[[-1,"−1"],[0,"0"],[1,"1"]],xtitle:"input x",xtitleDy:32});
+    TX(S,4,10,"outcome y",{fill:"var(--ink)","font-size":"12"});
+    const strip=mode.all||mode.avg||mode.band;
+    /* spread of the fits: one standard deviation either side of the average */
+    if(mode.band){let d="";for(let k=0;k<K;k++){d+="M"+sx(k/K).toFixed(1)+","+sy(clampY(ex.mean[k]+sd[k])).toFixed(1)+"H"+sx((k+1)/K).toFixed(1)+"V"+sy(clampY(ex.mean[k]-sd[k])).toFixed(1)+"H"+sx(k/K).toFixed(1)+"Z";}
+      E("path",{d:d,fill:"var(--ball)","fill-opacity":0.2,stroke:"none"},S);}
+    /* bias: the area between the average fit and the true curve */
+    if(mode.avg){let d="";for(let k=0;k<K;k++){const a=k/K,b=(k+1)/K;d+="M"+sx(a).toFixed(1)+","+sy(ex.mean[k]).toFixed(1)+"H"+sx(b).toFixed(1);for(let j=24;j>=0;j--){const x=a+(b-a)*j/24;d+="L"+sx(x).toFixed(1)+","+sy(truth(x)).toFixed(1);}d+="Z";}
+      E("path",{d:d,fill:"var(--mag)","fill-opacity":0.16,stroke:"none"},S);}
+    if(mode.all)fits.forEach(function(v,r){if(r!==mode.cur)E("path",{d:stepPath(v.map(clampY),sx,sy),fill:"none",stroke:"var(--data)","stroke-width":1,"stroke-opacity":0.5},S);});
+    if(mode.ghost)E("path",{d:stepPath(fits[0].map(clampY),sx,sy),fill:"none",stroke:"var(--data)","stroke-width":2,"stroke-opacity":0.9},S);
+    if(strip)E("line",{x1:sx(X0),x2:sx(X0),y1:sy(-1.5),y2:sy(1.5),stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 4"},S);
+    E("path",{d:truthPath(sx,sy),fill:"none",stroke:"var(--fn)","stroke-width":1.8,"stroke-dasharray":"6 5"},S);
+    Y[mode.cur].forEach(function(y,i){E("circle",{cx:sx(XS[i]),cy:sy(clampY(y)),r:2.8,fill:"var(--data)","fill-opacity":0.85},S);});
+    E("path",{d:stepPath(fits[mode.cur].map(clampY),sx,sy),fill:"none",stroke:"var(--fn)","stroke-width":2.2,"stroke-linejoin":"round"},S);
+    if(mode.avg)E("path",{d:stepPath(ex.mean,sx,sy),fill:"none",stroke:"var(--mag)","stroke-width":2.6,"stroke-linejoin":"round"},S);
+    TX(S,sx(0.99),sy(1.5)+14,"K = "+K+(K===1?" step":" steps"),{"text-anchor":"end",fill:"var(--ink)","font-size":"12","font-weight":"600",class:"halo"});
+
+    /* strip: what each fit predicts at the single input x = 0.25 */
+    if(strip){
+      E("line",{x1:G.sa,x2:G.sa,y1:sy(-1.5),y2:sy(1.5),stroke:"var(--muted)"},S);
+      [-1,0,1].forEach(function(t){E("line",{x1:G.sa,x2:G.sr+2,y1:sy(t),y2:sy(t),stroke:"var(--grid)"},S);});
+      TX(S,G.sr+2,10,NARROW.matches?"at x = 0.25":"fits at x = 0.25",{"text-anchor":"end",fill:"var(--ink)","font-size":"12"});
+      if(mode.band)E("rect",{x:G.sl+2,y:sy(clampY(ex.mean[k0]+sd[k0])),width:G.sr-G.sl-4,height:sy(clampY(ex.mean[k0]-sd[k0]))-sy(clampY(ex.mean[k0]+sd[k0])),fill:"var(--ball)","fill-opacity":0.2},S);
+      fits.forEach(function(v,r){if(!mode.all&&r!==mode.cur)return;E("circle",{cx:px(JIT[r]),cy:sy(clampY(v[k0])),r:r===mode.cur?3.4:2.6,fill:r===mode.cur?"var(--fn)":"var(--data)","fill-opacity":r===mode.cur?1:0.7},S);});
+      E("line",{x1:G.sl,x2:G.sr,y1:sy(truth(X0)),y2:sy(truth(X0)),stroke:"var(--fn)","stroke-width":1.6,"stroke-dasharray":"6 5"},S);
+      TX(S,G.sr,sy(truth(X0))-6,"truth",{"text-anchor":"end",fill:"var(--ink)","font-size":"11",class:"halo"});
+      if(mode.avg){E("line",{x1:G.sl,x2:G.sr,y1:sy(ex.mean[k0]),y2:sy(ex.mean[k0]),stroke:"var(--mag)","stroke-width":2.4},S);
+        const below=ex.mean[k0]<=truth(X0);TX(S,G.sr,sy(ex.mean[k0])+(below?14:-6),"average",{"text-anchor":"end",fill:"var(--mag)","font-size":"11",class:"halo"});}
+    }
+    kout.textContent=String(K);slider.value=String(K);chk.checked=mode.all;
+    document.getElementById("f1-b").textContent=f3(ex.bias2);
+    document.getElementById("f1-v").textContent=f3(ex.variance);
+    document.getElementById("f1-e").textContent=f3(S2+ex.bias2+ex.variance);
+  }
+  function set(k,m){K=k;mode=Object.assign({cur:0,ghost:false,all:false,avg:false,band:false},m||{});draw();}
+  slider.addEventListener("input",function(){K=+slider.value;draw();});
+  chk.addEventListener("change",function(){mode.all=chk.checked;draw();});
+  btn.addEventListener("click",function(){seed+=7919;sample();draw();});
+  NARROW.addEventListener("change",draw);
+  sample();
+  makeStepper("f1-steps","f1-steps-t",[
+    function(){set(5,{});},
+    function(){set(5,{cur:1,ghost:true});},
+    function(){set(5,{all:true});},
+    function(){set(5,{all:true,avg:true});},
+    function(){set(5,{all:true,avg:true,band:true});},
+    function(){set(1,{all:true,avg:true,band:true});},
+    function(){set(20,{all:true,avg:true,band:true});}
+  ]);
+})();
+
+/* =================== FIGURE 2: noise, bias and variance against K =================== */
+(function(){
+  const TS=[30,60,120,240],KMAX=30;
+  const S=document.getElementById("f2-main"),ks=document.getElementById("f2-k"),kout=document.getElementById("f2-kout"),
+        ts=document.getElementById("f2-t"),tout=document.getElementById("f2-tout");
+  let sx,sy,G;
+  function geom(){
+    G=NARROW.matches?{vb:"0 0 360 300",x0:40,x1:350,y0:262,xt:[[1,"1"],[10,"10"],[20,"20"],[30,"30"]],xl:"number of steps K (more flexible →)"}
+                    :{vb:"0 0 560 320",x0:50,x1:540,y0:286,xt:[[1,"1"],[5,"5"],[10,"10"],[15,"15"],[20,"20"],[25,"25"],[30,"30"]],xl:"number of steps K (more flexible →)"};
+    S.setAttribute("viewBox",G.vb);sx=lin(1,KMAX,G.x0,G.x1);sy=lin(0,0.3,G.y0,30);
+  }
+  let K=5,ti=0,hl=null,ring=false;
+  function area(lo,hi,fill,op){let d="";for(let k=1;k<=KMAX;k++)d+=(k===1?"M":"L")+sx(k).toFixed(1)+","+sy(hi[k]).toFixed(1);for(let k=KMAX;k>=1;k--)d+="L"+sx(k).toFixed(1)+","+sy(lo[k]).toFixed(1);E("path",{d:d+"Z",fill:fill,"fill-opacity":op,stroke:"none"},S);}
+  function draw(){
+    geom();
+    const T=TS[ti],b=[0],v=[0],zero=[],n0=[],n1=[],n2=[];let best=1;
+    for(let k=1;k<=KMAX;k++){const ex=exact(k,T);b.push(ex.bias2);v.push(ex.variance);}
+    for(let k=0;k<=KMAX;k++){zero.push(0);n0.push(S2);n1.push(S2+b[k]);n2.push(S2+b[k]+v[k]);}
+    for(let k=2;k<=KMAX;k++)if(n2[k]<n2[best])best=k;
+    clear(S);
+    axes(S,{xs:sx,ys:sy,x0:1,x1:KMAX,y0:0,y1:0.3,xt:G.xt,yt:[[0,"0"],[0.1,"0.1"],[0.2,"0.2"],[0.3,"0.3"]],xtitle:G.xl,xtitleDy:32});
+    TX(S,4,10,"expected error",{fill:"var(--ink)","font-size":"12"});
+    function op(name,base){return hl&&hl!==name?base*0.3:base;}
+    area(zero,n0,"var(--data)",op("noise",0.26));
+    area(n0,n1,"var(--mag)",op("bias",0.3));
+    area(n1,n2,"var(--ball)",op("var",0.32));
+    let d="";for(let k=1;k<=KMAX;k++)d+=(k===1?"M":"L")+sx(k).toFixed(1)+","+sy(n2[k]).toFixed(1);
+    E("path",{d:d,fill:"none",stroke:"var(--fn)","stroke-width":2.2,"stroke-linejoin":"round"},S);
+    TX(S,sx(KMAX)-6,sy(S2/2)+4,"noise",{"text-anchor":"end",fill:"var(--ink)","font-size":"11.5"});
+    /* the bias layer is a thin wedge on the left: its label sits beside it, with a short pointer */
+    E("line",{x1:sx(3.6),y1:sy(0.243),x2:sx(1.45),y2:sy(S2+b[1]*0.45),stroke:"var(--mag)","stroke-width":1},S);
+    TX(S,sx(3.8),sy(0.24)+4,"bias²",{fill:"var(--mag)","font-size":"11.5","font-weight":"600",class:"halo"});
+    TX(S,sx(KMAX)-6,sy(S2+b[KMAX]+v[KMAX]/2)+4,"variance",{"text-anchor":"end",fill:"var(--ball)","font-size":"11.5","font-weight":"600"});
+    /* the chosen K */
+    E("line",{x1:sx(K),x2:sx(K),y1:sy(0),y2:sy(n2[K]),stroke:"var(--fn)","stroke-width":1.2,"stroke-dasharray":"3 3"},S);
+    E("circle",{cx:sx(K),cy:sy(n2[K]),r:4,fill:"var(--fn)"},S);
+    if(ring){E("circle",{cx:sx(best),cy:sy(n2[best]),r:9,fill:"none",stroke:"var(--fn)","stroke-width":1.6},S);
+      TX(S,sx(best),sy(n2[best])-16,"lowest (K = "+best+")",{"text-anchor":best<6?"start":"middle",fill:"var(--ink)","font-size":"11.5",class:"halo"});}
+    TX(S,sx(KMAX),sy(0.3)-6,"T = "+T+" days",{"text-anchor":"end",fill:"var(--ink)","font-size":"12","font-weight":"600",class:"halo"});
+    kout.textContent=String(K);ks.value=String(K);tout.textContent=String(T);ts.value=String(ti);
+    document.getElementById("f2-b").textContent=f3(b[K]);
+    document.getElementById("f2-v").textContent=f3(v[K]);
+    document.getElementById("f2-e").textContent=f3(n2[K]);
+    document.getElementById("f2-best").textContent=String(best);
+  }
+  function set(k,t,h,r){K=k;ti=t;hl=h||null;ring=!!r;draw();}
+  ks.addEventListener("input",function(){K=+ks.value;draw();});
+  ts.addEventListener("input",function(){ti=+ts.value;ring=true;draw();});
+  NARROW.addEventListener("change",draw);
+  makeStepper("f2-steps","f2-steps-t",[
+    function(){set(5,0,null,false);},
+    function(){set(5,0,"noise",false);},
+    function(){set(2,0,"bias",false);},
+    function(){set(20,0,"var",false);},
+    function(){set(7,0,null,true);},
+    function(){set(12,2,null,true);}
+  ]);
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <meta name="description" content="An interactive, intuitive guide to denoising diffusion probabilistic models (DDPM), motivated by forecasting the limit order book: how data are turned into noise, how a network learns to guess the noise, and how new data are generated.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <script>
 window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code","template"]}};
 </script>
@@ -18,14 +18,14 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
    Colour roles are fixed across the whole post, printed in the site's inks: data = grey, noise = gold,
    the network's guess = black ink, generated samples = red. */
 :root{
-  --bg:#f4f0e4; --surface:#fdfbf6; --ink:#1d1a16; --muted:#5a5246; --rule:#dcd5c5; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
+  --bg:#f9f7f2; --surface:#fdfcf9; --ink:#1c1917; --muted:#463f37; --rule:#d6cfc0; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
   --fn:#1d1a16; --fn-soft:rgba(29,26,22,.18);
   --ball:#a8751a; --ball-fill:rgba(168,117,26,.10); --ball-soft:rgba(168,117,26,.5);
   --mag:#b22a1f; --mag-fill:rgba(178,42,31,.12);
   --data:#8a8275; --accent:#b22a1f; --accent-soft:rgba(178,42,31,.16);
-  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;   /* titles only */
+  --sans:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* text, labels, figures */
+  --mono:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* numbers: the text face, with tabular figures */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#191813; --surface:#211f1a; --ink:#ece6d8; --muted:#a39d92; --rule:#38352d; --grid:#2a2822; --line:rgba(140,170,230,.08); --shade:rgba(228,233,239,.05);
@@ -43,8 +43,8 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
   color-scheme:dark; }
 
 [hidden]{display:none!important;}
-/* telegram paper: warm newsprint with faint blue typing rules */
-body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
+/* plain paper, the same as the main site */
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
 .page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 80px;display:grid;gap:56px;}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;}
 a:hover{text-decoration-thickness:2px;}
@@ -71,7 +71,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.4vw,54px);lin
 }
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.4vw,34px);line-height:1.18;letter-spacing:-.006em;margin:0;text-wrap:balance;display:flex;gap:14px;align-items:baseline;}
 h2 .num{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px;line-height:1.6;transform:translateY(-4px);}
-h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
+h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
 .mjx-d{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:center;max-width:100%;}
 .mjx-d svg{max-width:none;}
 .mjx-d mjx-container[display="true"]{margin:0!important;}
@@ -94,7 +94,7 @@ svg.plot{display:block;}
 .fig svg.plot{width:100%;height:auto;overflow:visible;}
 svg text{font-family:var(--sans);}
 svg .mono{font-family:var(--mono);}
-svg .it{font-family:var(--serif);font-style:italic;}
+svg .it{font-family:var(--sans);font-style:italic;}
 svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--sans);font-size:12.5px;color:var(--muted);}
 .key>span{display:inline-flex;align-items:center;gap:6px;}
@@ -126,7 +126,7 @@ svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-l
 .dots{display:flex;gap:6px;flex-wrap:wrap;}
 .dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer;}
 .dots button[aria-current="step"]{background:var(--accent);border-color:var(--accent);}
-.steps h4{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35;margin:0;text-wrap:balance;}
+.steps h4{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;margin:0;text-wrap:balance;}
 .steps .body{display:grid;gap:10px;font-size:16.5px;line-height:1.58;min-width:0;}
 .steps .body p{margin:0;}
 .steps .mjx-d{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;}
@@ -135,6 +135,23 @@ svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-l
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);}
 .btn:disabled{opacity:.4;cursor:default;}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Phones and tablets. The walkthrough stays at the bottom of the screen while its figure is in
+   view, so the change each step makes can be seen; anything that scrolls sideways shows a soft
+   shadow on the side where more is hidden. */
+@media (max-width:900px){
+  .steps{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;max-height:44vh;overflow-y:auto;padding:12px 14px;gap:8px;box-shadow:0 -8px 26px rgba(0,0,0,.14);}
+  .steps h4{font-size:19px;}
+  .steps .body{font-size:15.5px;line-height:1.5;}
+}
+.hscroll,.mjx-d{
+  background:
+    linear-gradient(to right,var(--scroll-bg,var(--surface)) 30%,transparent) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--scroll-bg,var(--surface)) 30%,transparent) right center/36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll;
+}
+.prose .mjx-d{--scroll-bg:var(--bg);}
 
 /* closing */
 .summary{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;display:grid;gap:12px;max-width:760px;}
@@ -175,8 +192,9 @@ footer p{margin:0;}
     <div class="prose">
       <h2><span class="num">1</span>Turning data into noise</h2>
       <p>The forward process takes a data point and, over \(T\) steps, mixes in a little Gaussian noise at each step:</p>
-      <div class="mjx-d">\[ x_t=\sqrt{1-\beta_t}\;x_{t-1}+\sqrt{\beta_t}\;\varepsilon_t,\qquad \varepsilon_t\sim N(0,I),\qquad t=1,\dots,T. \]</div>
-      <p>The numbers \(\beta_t\) are small and fixed in advance. Ho et al. let them grow from 0.0001 to 0.02 over \(T=1000\) steps. The factor \(\sqrt{1-\beta_t}\) shrinks the point slightly at each step, so the spread of the points stays under control while noise is added.</p>
+      <div class="mjx-d">\[ \begin{gathered} x_t=\sqrt{1-\beta_t}\;x_{t-1}+\sqrt{\beta_t}\;\varepsilon_t,\\ \varepsilon_t\sim N(0,I),\qquad t=1,\dots,T. \end{gathered} \]</div>
+      <p>Here \(\varepsilon_t\) is fresh standard normal noise, drawn anew at every step. The numbers \(\beta_t\) are small and fixed in advance: Ho et al. let them grow from 0.0001 to 0.02 over \(T=1000\) steps. The factor \(\sqrt{1-\beta_t}\) shrinks the point slightly at each step, so the spread of the points stays under control while noise is added.</p>
+      <p>Write \(\alpha_t=1-\beta_t\) for short, so that step \(t\) shrinks the point by \(\sqrt{\alpha_t}\). After \(t\) steps the data point has been shrunk \(t\) times. All together it has been multiplied by \(\sqrt{\bar\alpha_t}\), where \(\bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t\) is the product of the first \(t\) factors. Figure 1 calls \(\sqrt{\bar\alpha_t}\) the signal kept.</p>
     </div>
     <aside class="side">
       <p><b>Why add noise at all?</b> Because the end point is easy. After enough steps nothing is left of the data, and \(x_T\) is simply standard normal noise, which a computer can draw instantly.</p>
@@ -199,7 +217,7 @@ footer p{margin:0;}
           </div>
         </div>
         <div class="controls">
-          <div class="ctl"><label for="f1-t">Step <span style="font-style:italic;font-family:var(--serif)">t</span></label><input id="f1-t" type="range" min="0" max="1000" step="10" value="0"><output id="f1-tout" for="f1-t">0</output></div>
+          <div class="ctl"><label for="f1-t">Step <span style="font-style:italic;font-family:var(--sans)">t</span></label><input id="f1-t" type="range" min="0" max="1000" step="10" value="0"><output id="f1-tout" for="f1-t">0</output></div>
         </div>
         <div class="readout">
           <span>signal kept √ᾱ<sub>t</sub> = <b id="f1-sig" class="c-ink"></b></span>
@@ -224,9 +242,9 @@ footer p{margin:0;}
       <p>After 150 steps the clusters have blurred and drifted towards the centre, but you can still see two groups.</p>
     </div>
     <div class="step" data-title="Jump to any step">
-      <p>We never have to run the steps one by one. Any step can be reached in one jump:</p>
+      <p>We never have to run the steps one by one. Any step can be reached in one jump, with a single draw of noise \(\varepsilon\):</p>
       <div class="mjx-d">\[ x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon. \]</div>
-      <p>The chart on the right shows the two weights. At step 400, less than a third of the original signal is left.</p>
+      <p>The chart on the right shows the two weights: the signal kept, \(\sqrt{\bar\alpha_t}\), and the noise added, \(\sqrt{1-\bar\alpha_t}\). At step 400, less than half of the original signal is left.</p>
     </div>
     <div class="step" data-title="Pure noise">
       <p>At step 1000 the points are standard normal noise (the dashed circles mark one and two standard deviations). Nothing of the data is left.</p>
@@ -236,9 +254,9 @@ footer p{margin:0;}
 
   <div class="row">
     <div class="prose">
-      <p>The jump in step 4 is what makes training fast. Sums of Gaussians are Gaussian, so the many small steps add up to one:</p>
-      <div class="mjx-d">\[ x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\qquad \varepsilon\sim N(0,I),\qquad \bar\alpha_t=\prod_{s=1}^{t}(1-\beta_s). \]</div>
-      <p>So \(x_t\) is a shrunken copy of the data plus noise. \(\sqrt{\bar\alpha_t}\) says how much signal is left and \(\sqrt{1-\bar\alpha_t}\) how much noise has been added; they are the two curves in Figure 1.</p>
+      <p>The jump in step 4 is what makes training fast. Sums of Gaussians are Gaussian, so the many small steps add up to one, with a single draw of standard normal noise \(\varepsilon\):</p>
+      <div class="mjx-d">\[ \begin{gathered} x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\\ \varepsilon\sim N(0,I),\qquad \bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t. \end{gathered} \]</div>
+      <p>So \(x_t\) is a shrunken copy of the data plus noise. \(\sqrt{\bar\alpha_t}\) says how much signal is left and \(\sqrt{1-\bar\alpha_t}\) how much noise has been added; they are the two curves in Figure 1. Their squares always add up to one: what the signal loses, the noise gains.</p>
     </div>
   </div>
 </section>
@@ -248,13 +266,13 @@ footer p{margin:0;}
   <div class="row">
     <div class="prose">
       <h2><span class="num">2</span>Training: guess the noise</h2>
-      <p>To run the process backwards, the model has to answer one question at every step: given the noisy point \(x_t\), what noise was added? A neural network \(\varepsilon_\theta(x_t,t)\) is trained to answer it. Training repeats three simple moves:</p>
+      <p>To run the process backwards, the model has to answer one question at every step: given the noisy point \(x_t\), what noise was added? A neural network \(\varepsilon_\theta(x_t,t)\), with weights \(\theta\), is trained to answer it. Training repeats three simple moves:</p>
       <ol>
         <li>take a real data point \(x_0\) and a random step \(t\);</li>
         <li>draw noise \(\varepsilon\) and form the noisy point \(x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon\);</li>
         <li>let the network guess \(\varepsilon\) from \(x_t\) and \(t\), and adjust its weights to reduce the squared error.</li>
       </ol>
-      <p>Guessing the noise is the same as guessing the clean point, because \(\hat x_0=\bigl(x_t-\sqrt{1-\bar\alpha_t}\,\hat\varepsilon\bigr)/\sqrt{\bar\alpha_t}\). Figure 2 shows the guesses as clean points, which are easier to picture.</p>
+      <p>A guess of the noise, \(\hat\varepsilon\), also gives a guess of the clean point, \(\hat x_0\): take the guessed noise out of \(x_t\) and undo the shrinking, \(\hat x_0=\bigl(x_t-\sqrt{1-\bar\alpha_t}\,\hat\varepsilon\bigr)/\sqrt{\bar\alpha_t}.\) Figure 2 shows the guesses as clean points, which are easier to picture.</p>
     </div>
     <aside class="side">
       <p><b>It is just regression.</b> The inputs are \(x_t\) and \(t\), the target is \(\varepsilon\) and the loss is the squared error. The only twist is that the training examples are made on the fly, by adding fresh noise to real data, so their supply is unlimited.</p>
@@ -267,22 +285,22 @@ footer p{margin:0;}
       <div class="figs">
         <div class="pair">
           <div class="fig">
-            <div class="key"><span class="c-data"><i class="ring"></i><span>real day x₀</span></span><span class="c-ball"><i></i><span>noise</span></span><span class="c-fn"><i class="dot"></i><span>network's guess</span></span></div>
+            <div class="key"><span class="c-ink"><i class="ring"></i><span>real day x₀</span></span><span class="c-ball"><i></i><span>noise</span></span><span class="c-fn"><i class="dot"></i><span>network's guess</span></span></div>
             <svg id="f2-scat" class="plot" viewBox="0 0 340 340" role="img" aria-label="A data point, its noisy version and the network's guess of the clean point"></svg>
           </div>
           <div class="fig">
-            <div class="key"><span class="c-fn"><i></i><span>average error of the guess</span></span></div>
+            <div class="key"><span class="c-fn"><i></i><span>average error of the guessed clean point</span></span></div>
             <svg id="f2-err" class="plot" viewBox="0 0 300 340" role="img" aria-label="Average error of the best guess against the step t"></svg>
           </div>
         </div>
         <div class="controls">
-          <div class="ctl"><label for="f2-t">Step <span style="font-style:italic;font-family:var(--serif)">t</span></label><input id="f2-t" type="range" min="10" max="1000" step="10" value="300"><output id="f2-tout" for="f2-t">300</output></div>
+          <div class="ctl"><label for="f2-t">Step <span style="font-style:italic;font-family:var(--sans)">t</span></label><input id="f2-t" type="range" min="10" max="1000" step="10" value="300"><output id="f2-tout" for="f2-t">300</output></div>
           <div class="ctl btns"><button id="f2-new" class="btn" type="button">Draw new noise</button></div>
         </div>
         <div class="readout">
           <span>true noise ε = <b id="f2-eps" class="c-ball"></b></span>
-          <span>guess ε̂ = <b id="f2-epsh" class="c-fn"></b></span>
-          <span>squared error ‖ε − ε̂‖² = <b id="f2-loss" class="c-ink"></b></span>
+          <span>guessed noise ε̂ = <b id="f2-epsh" class="c-fn"></b></span>
+          <span>squared error of the noise guess ‖ε − ε̂‖² = <b id="f2-loss" class="c-ink"></b></span>
         </div>
       </div>
       <div class="steps" id="f2-steps"></div>
@@ -297,21 +315,23 @@ footer p{margin:0;}
       <p>Shrink the point by \(\sqrt{\bar\alpha_t}\) (dashed grey) and add noise \(\sqrt{1-\bar\alpha_t}\,\varepsilon\) (gold arrow). The result \(x_t\) is all the network gets to see; it never sees \(x_0\) or \(\varepsilon\).</p>
     </div>
     <div class="step" data-title="The network guesses">
-      <p>From \(x_t\) and \(t\) alone, the network guesses the noise, or equivalently the clean point (black).</p>
-      <p>The squared error \(\|\varepsilon-\hat\varepsilon\|^2\) is the loss for this example. Training nudges the network's weights to make it smaller.</p>
+      <p>From \(x_t\) and \(t\) alone, the network guesses the noise \(\hat\varepsilon\) (see the readout). Taking that noise out of \(x_t\) gives its guess of the clean point (black dot), here close to the real day.</p>
+      <p>The squared error \(\|\varepsilon-\hat\varepsilon\|^2\) of the noise guess is the loss for this example. Training nudges the network's weights to make it smaller.</p>
     </div>
     <div class="step" data-title="Little noise: an easy guess">
-      <p>At \(t=50\) only a little noise has been added, and the guess lands close to the real day.</p>
+      <p>At \(t=50\) only a little noise has been added, and the guessed clean point lands almost on the real day.</p>
+      <p>The noise itself is another matter. So little of it was added that \(x_t\) hardly shows it, and the guessed noise in the readout is far from the true noise.</p>
     </div>
     <div class="step" data-title="Much noise: a cautious guess">
-      <p>At \(t=800\) the noisy point could have come from either kind of day. The best possible guess is then an average of all the days that could have produced it, and it lies between the two clusters.</p>
+      <p>At \(t=800\) the noisy point could have come from either kind of day. The best possible guess of the clean point is then an average of all the days that could have produced it, and it lies between the two clusters.</p>
       <p>This is what a well-trained network learns: the expected clean point, given what it sees.</p>
-      <p>The readout shows the flip side: the noise guess itself is now almost exact, because \(x_t\) is nearly pure noise. What is hard to recover is the small amount of signal left.</p>
+      <p>For the noise it is the other way round: \(x_t\) is now nearly pure noise, so the guessed noise in the readout is almost exact.</p>
     </div>
     <div class="step" data-title="The training loss">
-      <p>Averaging the squared error over days, steps and noise gives the loss</p>
-      <div class="mjx-d">\[ L(\theta)=\mathbb E\,\bigl\|\varepsilon-\varepsilon_\theta\bigl(\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\;t\bigr)\bigr\|^2, \]</div>
-      <p>which is minimised with stochastic gradient descent. The chart shows how far the best guess is from the real day: close at early steps, and at late steps no better than guessing the overall average.</p>
+      <p>Averaging the squared error of the noise guess over days, steps and noise gives the loss</p>
+      <div class="mjx-d">\[ \begin{gathered} L(\theta)=\mathbb E\,\bigl\|\varepsilon-\varepsilon_\theta(x_t,t)\bigr\|^2,\\ x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon, \end{gathered} \]</div>
+      <p>which is minimised with stochastic gradient descent.</p>
+      <p>The chart shows something else: how far the guessed clean point is from the real day. It is close at early steps, and at late steps no better than guessing the overall average. The error of the noise guess runs the other way: large at early steps, almost zero at late steps.</p>
     </div>
   </template>
 </section>
@@ -322,8 +342,8 @@ footer p{margin:0;}
     <div class="prose">
       <h2><span class="num">3</span>Generating: walk back from noise</h2>
       <p>With a trained network, generating new data is a loop. Start from pure noise \(x_T\sim N(0,I)\) and, for \(t=T,\dots,1\), take one small step back:</p>
-      <div class="mjx-d">\[ x_{t-1}=\frac{1}{\sqrt{1-\beta_t}}\Bigl(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\;\varepsilon_\theta(x_t,t)\Bigr)+\sqrt{\beta_t}\;z,\qquad z\sim N(0,I). \]</div>
-      <p>The first part removes a little of the predicted noise. The second part adds back a little fresh noise, which keeps the samples spread out like the data instead of collapsing onto the average.</p>
+      <div class="mjx-d">\[ \begin{aligned} x_{t-1}&=\frac{1}{\sqrt{1-\beta_t}}\Bigl(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\;\varepsilon_\theta(x_t,t)\Bigr)\\ &\quad+\sqrt{\beta_t}\;z,\qquad z\sim N(0,I). \end{aligned} \]</div>
+      <p>Here the network from Section 2 is put to work: it says which part of \(x_t\) is noise. The first line takes a little of that noise away. The second line adds a little fresh noise \(z\). Without it, all the samples would end up at almost the same point; with it, they spread out like the data. Only the very last step, \(t=1\), adds no noise.</p>
     </div>
     <aside class="side">
       <p><b>Why so many small steps?</b> Over one small step the change is nearly Gaussian, which a network can learn well; one giant leap from noise to data would not be.</p>
@@ -337,7 +357,7 @@ footer p{margin:0;}
       <div class="figs">
         <div class="pair">
           <div class="fig">
-            <div class="key"><span class="c-mag"><i class="dot"></i><span>samples</span></span><span class="c-data"><i class="dot" style="opacity:.45"></i><span>real data</span></span><span class="c-fn"><i></i><span>network's guess</span></span></div>
+            <div class="key"><span class="c-mag"><i class="dot"></i><span>samples</span></span><span class="c-data"><i class="dot" style="opacity:.45"></i><span>real data</span></span><span class="c-fn"><i></i><span>network's guess</span></span><span class="c-mag"><i style="border-top-width:1.5px"></i><span>paths of two samples</span></span></div>
             <svg id="f3-scat" class="plot" viewBox="0 0 340 340" role="img" aria-label="Samples moving from noise to data"></svg>
           </div>
           <div class="fig">
@@ -367,17 +387,17 @@ footer p{margin:0;}
       <p>The black arrows point from each location towards the network's guess of the clean point. With this much noise it cannot tell the two kinds of days apart, so every arrow points to the overall centre.</p>
     </div>
     <div class="step" data-title="Small steps back">
-      <p>Each step moves the points a little along the arrows and adds a little fresh noise. The red lines trace a few points on their way. After 200 steps not much has happened yet.</p>
+      <p>Each step moves the points a little along the arrows and adds a little fresh noise. The red lines show the paths of two of the points so far. Each point wanders, but after 200 steps the cloud as a whole still looks like noise.</p>
     </div>
     <div class="step" data-title="Two clusters appear">
-      <p>By \(t=300\) the guesses have become specific: points on the upper left are pulled towards the stressed days, the rest towards the calm days.</p>
+      <p>By \(t=100\) the samples have split into two groups. The arrows show why: the guesses have become specific. Points on the upper left are pulled towards the stressed days, the rest towards the calm days.</p>
     </div>
     <div class="step" data-title="New data">
       <p>At \(t=0\) the samples look like the data. The histogram of their price changes matches the shape of the data, and about 30% of them are stressed days, as in the data.</p>
     </div>
     <div class="step" data-title="Many futures, not one">
-      <p>The average of the samples (the cross) lies between the clusters, where hardly any real day lies. A model that only predicts the average would miss the stressed days entirely.</p>
-      <p>Press "Draw new samples": every run gives different points, but the same proportions.</p>
+      <p>The average of the samples (the cross) lies between the clusters, where few real days lie. A model that only predicts the average would miss the stressed days entirely.</p>
+      <p>Press "Draw new samples": every run gives different points, but roughly the same proportions.</p>
     </div>
   </template>
 
@@ -473,6 +493,9 @@ const sx=lin(-3.2,3.2,44,330),sy=lin(-3.2,3.2,302,16);
 const TK=[[-3,"−3"],[-2,"−2"],[-1,"−1"],[0,"0"],[1,"1"],[2,"2"],[3,"3"]];
 function scatterAxes(svg){axes(svg,{xs:sx,ys:sy,x0:-3.2,x1:3.2,y0:-3.2,y1:3.2,xt:TK,yt:TK,xtitle:"price change",xtitleDy:34});TX(svg,4,10,"bid–ask spread",{fill:"var(--ink)","font-size":"12"});}
 function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.y),r:1.8,fill:"var(--data)","fill-opacity":0.38},svg);});}
+/* a group clipped to the plot frame, so that the few points far out in the tails are not drawn over the axis labels */
+function inFrame(x,y){return Math.abs(x)<=3.2&&Math.abs(y)<=3.2;}
+function framed(svg,id){const c=E("clipPath",{id:id},E("defs",{},svg));E("rect",{x:sx(-3.2)-3,y:sy(3.2)-3,width:sx(3.2)-sx(-3.2)+6,height:sy(-3.2)-sy(3.2)+6},c);return E("g",{"clip-path":"url(#"+id+")"},svg);}
 
 /* =================== FIGURE 1: forward process =================== */
 (function(){
@@ -485,7 +508,8 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
     clear(S);scatterAxes(S);
     if(mode.target||t>=500){[1,2].forEach(function(r){E("circle",{cx:sx(0),cy:sy(0),r:sx(r)-sx(0),fill:"none",stroke:"var(--ball)","stroke-width":1.4,"stroke-dasharray":"5 4"},S);});
       TX(S,sx(1.45),sy(-1.6),"standard normal",{fill:"var(--ball)","font-size":"11",class:"halo"});}
-    DATA.forEach(function(p,i){E("circle",{cx:sx(a*p.x+b*EPS[i][0]),cy:sy(a*p.y+b*EPS[i][1]),r:2.3,fill:"var(--data)","fill-opacity":0.85},S);});
+    const G=framed(S,"f1-clip");
+    DATA.forEach(function(p,i){const px=a*p.x+b*EPS[i][0],py=a*p.y+b*EPS[i][1];if(inFrame(px,py))E("circle",{cx:sx(px),cy:sy(py),r:2.3,fill:"var(--data)","fill-opacity":0.85},G);});
     if(t<=60){TX(S,sx(0.5),sy(-1.25),"calm days",{"text-anchor":"middle",fill:"var(--ink)","font-size":"12",class:"halo"});TX(S,sx(-1.3),sy(1.85),"stressed days",{"text-anchor":"middle",fill:"var(--ink)","font-size":"12",class:"halo"});}
     TX(S,sx(3.1),sy(3.0),"t = "+t,{"text-anchor":"end",fill:"var(--ink)","font-size":"12","font-weight":"600",class:"mono halo"});
 
@@ -517,7 +541,7 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
 /* =================== FIGURE 2: one training example =================== */
 (function(){
   const S=document.getElementById("f2-scat"),C=document.getElementById("f2-err"),slider=document.getElementById("f2-t");
-  let t=300,mode={},eps=[0.9,-0.75];
+  let t=300,mode={},eps=[-0.1,0.9];   /* chosen so that x0, x_t and the guess are apart at t = 300 and the guess is close to x0 */
   let idx=0;{let best=1e9;DATA.forEach(function(p,i){if(p.k!==1)return;const d=Math.hypot(p.x-COMPS[1].m[0],p.y-COMPS[1].m[1]);if(d<best){best=d;idx=i;}});}
   /* average error of the best guess, E|x0 - E[x0|x_t]|^2, by simulation */
   const rng=mulberry32(4242),NZ=DATA.map(function(){return [gauss(rng),gauss(rng)];});
@@ -539,15 +563,15 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
       const ex=sx(xt[0]),ey=sy(xt[1]),dx=ex-sx(ax),dy=ey-sy(ay),dl=Math.hypot(dx,dy);
       if(dl>10)E("line",{x1:sx(ax),y1:sy(ay),x2:ex-dx/dl*7,y2:ey-dy/dl*7,stroke:"var(--ball)","stroke-width":2.2,"marker-end":"url(#f2-ball)"},S);
     }
-    if(mode.guess){
-      E("line",{x1:sx(xt[0]),y1:sy(xt[1]),x2:sx(h[0]),y2:sy(h[1]),stroke:"var(--fn)","stroke-width":1.6,"stroke-dasharray":"5 3"},S);
-      E("circle",{cx:sx(h[0]),cy:sy(h[1]),r:5.5,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1.5},S);
-      TX(S,sx(h[0])-9,sy(h[1])+18,"guess x̂₀",{"text-anchor":"end",fill:"var(--fn)","font-size":"12","font-weight":"600",class:"halo"});
-    }
-    E("circle",{cx:sx(p.x),cy:sy(p.y),r:6,fill:"var(--data)",stroke:"var(--ink)","stroke-width":1.6},S);
-    TX(S,sx(p.x)-9,sy(p.y)-8,"x₀",{"text-anchor":"end",fill:"var(--ink)","font-size":"13","font-weight":"600",class:"halo"});
-    if(mode.noise){E("circle",{cx:sx(xt[0]),cy:sy(xt[1]),r:5.5,fill:"var(--ball)",stroke:"var(--surface)","stroke-width":1.5},S);
-      TX(S,sx(xt[0])+9,sy(xt[1])-7,"xₜ",{fill:"var(--ball)","font-size":"13","font-weight":"600",class:"halo"});}
+    if(mode.guess)E("line",{x1:sx(xt[0]),y1:sy(xt[1]),x2:sx(h[0]),y2:sy(h[1]),stroke:"var(--fn)","stroke-width":1.6,"stroke-dasharray":"5 3"},S);
+    /* the three markers are nested in size and drawn large to small (open ring, gold dot, black dot),
+       so that all of them stay visible when they nearly coincide at small t */
+    E("circle",{cx:sx(p.x),cy:sy(p.y),r:8,fill:"var(--surface)","fill-opacity":0.6,stroke:"var(--ink)","stroke-width":1.8},S);
+    TX(S,sx(p.x)-11,sy(p.y)-10,"x₀",{"text-anchor":"end",fill:"var(--ink)","font-size":"13","font-weight":"600",class:"halo"});
+    if(mode.noise){E("circle",{cx:sx(xt[0]),cy:sy(xt[1]),r:5.5,fill:"var(--ball)",stroke:"var(--surface)","stroke-width":1.2},S);
+      TX(S,sx(xt[0])+10,sy(xt[1])-8,"xₜ",{fill:"var(--ball)","font-size":"13","font-weight":"600",class:"halo"});}
+    if(mode.guess){E("circle",{cx:sx(h[0]),cy:sy(h[1]),r:3.6,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1},S);
+      TX(S,sx(h[0])-10,sy(h[1])+19,"guess x̂₀",{"text-anchor":"end",fill:"var(--fn)","font-size":"12","font-weight":"600",class:"halo"});}
     TX(S,sx(3.1),sy(3.0),"t = "+t,{"text-anchor":"end",fill:"var(--ink)","font-size":"12","font-weight":"600",class:"mono halo"});
 
     clear(C);
@@ -556,7 +580,7 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
     TX(C,cx(20),cy(tv)-7,"guessing the overall average",{fill:"var(--muted)","font-size":"11",class:"halo"});
     let d="";curve.forEach(function(q,i){d+=(i?"L":"M")+cx(q[0]).toFixed(1)+","+cy(q[1]).toFixed(1);});
     E("path",{d:d,fill:"none",stroke:"var(--fn)","stroke-width":2.4,"stroke-linejoin":"round"},C);
-    E("line",{x1:cx(t),x2:cx(t),y1:cy(0),y2:cy(1.6),stroke:"var(--muted)","stroke-dasharray":"3 3"},C);
+    E("line",{x1:cx(t),x2:cx(t),y1:cy(0),y2:cy(tv),stroke:"var(--muted)","stroke-dasharray":"3 3"},C);   /* stops at the dashed line, below its label */
     E("circle",{cx:cx(t),cy:cy(avgErr(t)),r:4.5,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1.5},C);
 
     document.getElementById("f2-tout").textContent=t;
@@ -584,7 +608,7 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
 /* =================== FIGURE 3: reverse process =================== */
 (function(){
   const S=document.getElementById("f3-scat"),Hs=document.getElementById("f3-hist"),slider=document.getElementById("f3-p"),chk=document.getElementById("f3-arrows");
-  let frames=[],prog=0,showArrows=false,mode={},seed=1;
+  let frames=[],trace=[],prog=0,showArrows=false,mode={},seed=1;
   /* DDPM ancestral sampling with the exact noise guess; keeps every 10th step */
   function run(sd){
     const rng=mulberry32(sd),x=new Float64Array(N),y=new Float64Array(N);
@@ -597,6 +621,9 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
       for(let i=0;i<N;i++){const e=epsHat(x[i],y[i],t);let nx=c1*(x[i]-c2*e[0]),ny=c1*(y[i]-c2*e[1]);if(t>1){nx+=sg*gauss(rng);ny+=sg*gauss(rng);}x[i]=nx;y[i]=ny;}
       if((t-1)%10===0)keep(t-1);
     }
+    /* the two samples whose paths are shown: the first that ends calm and the first that ends stressed */
+    let ic=-1,is=-1;for(let i=0;i<N&&(ic<0||is<0);i++){if(post(x[i],y[i],1).stressed>0.5){if(is<0)is=i;}else if(ic<0)ic=i;}
+    trace=[ic,is].filter(function(i){return i>=0;});
   }
   const hx=lin(-3.2,3.2,40,290),hy=lin(0,1.2,290,40),BW=0.2;
   function dens(v){let s=0;COMPS.forEach(function(c){s+=c.w*Math.exp(-(v-c.m[0])*(v-c.m[0])/(2*c.s*c.s))/(Math.sqrt(2*Math.PI)*c.s);});return s;}
@@ -609,9 +636,15 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
       for(let gx=-2.8;gx<=2.81;gx+=0.56)for(let gy=-2.8;gy<=2.81;gy+=0.56){const h=x0hat(gx,gy,t);let dx=0.28*(h[0]-gx),dy=0.28*(h[1]-gy);const L=Math.hypot(dx,dy);if(L<0.04)continue;if(L>0.42){dx*=0.42/L;dy*=0.42/L;}
         E("line",{x1:sx(gx),y1:sy(gy),x2:sx(gx+dx),y2:sy(gy+dy),stroke:"var(--fn)","stroke-width":1.4,"stroke-opacity":0.8,"marker-end":"url(#f3-fn)"},S);}
     }
-    if(t<T){for(let i=0;i<4;i++){let d="";const kt=t/10;for(let k=100;k>=kt;k-=2){d+=(k===100?"M":"L")+sx(frames[k][2*i]).toFixed(1)+","+sy(frames[k][2*i+1]).toFixed(1);}if((100-kt)%2)d+="L"+sx(frames[kt][2*i]).toFixed(1)+","+sy(frames[kt][2*i+1]).toFixed(1);E("path",{d:d,fill:"none",stroke:"var(--mag)","stroke-width":1.1,"stroke-opacity":0.45},S);}}
+    const G=framed(S,"f3-clip");
     let mx=0,my=0;
-    for(let i=0;i<N;i++){const px=f[2*i],py=f[2*i+1];mx+=px/N;my+=py/N;E("circle",{cx:sx(px),cy:sy(py),r:2.3,fill:"var(--mag)","fill-opacity":0.8},S);}
+    for(let i=0;i<N;i++){const px=f[2*i],py=f[2*i+1];mx+=px/N;my+=py/N;if(inFrame(px,py))E("circle",{cx:sx(px),cy:sy(py),r:2.3,fill:"var(--mag)","fill-opacity":0.8},G);}
+    /* the paths of two samples (one that ends calm, one that ends stressed), drawn on top of the cloud,
+       only in the step of the walkthrough that talks about them */
+    if(mode.trace&&t<T){trace.forEach(function(i){let d="";const kt=t/10;for(let k=100;k>=kt;k-=2){d+=(k===100?"M":"L")+sx(frames[k][2*i]).toFixed(1)+","+sy(frames[k][2*i+1]).toFixed(1);}if((100-kt)%2)d+="L"+sx(frames[kt][2*i]).toFixed(1)+","+sy(frames[kt][2*i+1]).toFixed(1);
+      E("path",{d:d,fill:"none",stroke:"var(--surface)","stroke-width":3.2,"stroke-opacity":0.7,"stroke-linejoin":"round"},G);
+      E("path",{d:d,fill:"none",stroke:"var(--mag)","stroke-width":1.4,"stroke-linejoin":"round"},G);
+      E("circle",{cx:sx(f[2*i]),cy:sy(f[2*i+1]),r:4.2,fill:"var(--mag)",stroke:"var(--surface)","stroke-width":1.5},G);});}
     if(mode.mean){E("path",{d:"M"+(sx(mx)-8)+","+(sy(my)-8)+"L"+(sx(mx)+8)+","+(sy(my)+8)+"M"+(sx(mx)-8)+","+(sy(my)+8)+"L"+(sx(mx)+8)+","+(sy(my)-8),stroke:"var(--ink)","stroke-width":2.6},S);
       TX(S,sx(mx)+11,sy(my)-9,"average",{fill:"var(--ink)","font-size":"12","font-weight":"600",class:"halo"});}
     TX(S,sx(3.1),sy(3.0),"t = "+t,{"text-anchor":"end",fill:"var(--ink)","font-size":"12","font-weight":"600",class:"mono halo"});
@@ -638,8 +671,8 @@ function dataFaint(svg){DATA.forEach(function(p){E("circle",{cx:sx(p.x),cy:sy(p.
   makeStepper("f3-steps","f3-steps-t",[
     function(){mode={};setArrows(false);setProg(0);draw();},
     function(){mode={};setArrows(true);setProg(0);draw();},
-    function(){mode={};setArrows(true);setProg(20);draw();},
-    function(){mode={};setArrows(true);setProg(70);draw();},
+    function(){mode={trace:true};setArrows(true);setProg(20);draw();},
+    function(){mode={};setArrows(true);setProg(90);draw();},
     function(){mode={};setArrows(false);setProg(100);draw();},
     function(){mode={mean:true};setArrows(false);setProg(100);draw();}
   ]);

@@ -7,7 +7,7 @@
 <meta name="description" content="An interactive, intuitive guide to the Transformer, motivated by reading financial news: what attention does, why word order needs a position signal, and how the pieces fit together.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <script>
 window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code","template"]}};
 </script>
@@ -18,14 +18,14 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
    Colour roles are fixed across the whole post, printed in the site's inks: the selected (query) word = black ink, attention weights = red,
    the result of attention = gold, other words = grey. */
 :root{
-  --bg:#f4f0e4; --surface:#fdfbf6; --ink:#1d1a16; --muted:#5a5246; --rule:#dcd5c5; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
+  --bg:#f9f7f2; --surface:#fdfcf9; --ink:#1c1917; --muted:#463f37; --rule:#d6cfc0; --grid:#ebe5d7; --line:rgba(60,90,160,.16); --shade:rgba(23,33,44,.05);
   --fn:#1d1a16; --fn-soft:rgba(29,26,22,.18);
   --ball:#b22a1f; --ball-fill:rgba(178,42,31,.10); --ball-soft:rgba(178,42,31,.5);
   --mag:#a8751a; --mag-fill:rgba(168,117,26,.12);
   --data:#8a8275; --accent:#b22a1f; --accent-soft:rgba(178,42,31,.16);
-  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;   /* titles only */
+  --sans:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* text, labels, figures */
+  --mono:"Jost","Helvetica Neue",Arial,system-ui,sans-serif;   /* numbers: the text face, with tabular figures */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#191813; --surface:#211f1a; --ink:#ece6d8; --muted:#a39d92; --rule:#38352d; --grid:#2a2822; --line:rgba(140,170,230,.08); --shade:rgba(228,233,239,.05);
@@ -43,8 +43,8 @@ window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg
   color-scheme:dark; }
 
 [hidden]{display:none!important;}
-/* telegram paper: warm newsprint with faint blue typing rules */
-body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
+/* plain paper, the same as the main site */
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;}
 .page{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 80px;display:grid;gap:56px;}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;}
 a:hover{text-decoration-thickness:2px;}
@@ -71,7 +71,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.4vw,54px);lin
 }
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.4vw,34px);line-height:1.18;letter-spacing:-.006em;margin:0;text-wrap:balance;display:flex;gap:14px;align-items:baseline;}
 h2 .num{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px;line-height:1.6;transform:translateY(-4px);}
-h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
+h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.3;margin:6px 0 0;text-wrap:balance;}
 .mjx-d{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:center;max-width:100%;}
 .mjx-d svg{max-width:none;}
 .mjx-d mjx-container[display="true"]{margin:0!important;}
@@ -100,7 +100,7 @@ svg.plot{display:block;}
 .hscroll>svg.plot{min-width:540px;}
 svg text{font-family:var(--sans);}
 svg .mono{font-family:var(--mono);}
-svg .it{font-family:var(--serif);font-style:italic;}
+svg .it{font-family:var(--sans);font-style:italic;}
 svg text.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;}
 svg .hit{cursor:pointer;fill:transparent;}
 svg .hit:focus{outline:none;}
@@ -137,7 +137,7 @@ svg .hit:focus-visible{stroke:var(--accent);stroke-width:2;}
 .dots{display:flex;gap:6px;flex-wrap:wrap;}
 .dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer;}
 .dots button[aria-current="step"]{background:var(--accent);border-color:var(--accent);}
-.steps h4{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35;margin:0;text-wrap:balance;}
+.steps h4{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35;margin:0;text-wrap:balance;}
 .steps .body{display:grid;gap:10px;font-size:16.5px;line-height:1.58;min-width:0;}
 .steps .body p{margin:0;}
 .steps .mjx-d{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;}
@@ -146,6 +146,23 @@ svg .hit:focus-visible{stroke:var(--accent);stroke-width:2;}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);}
 .btn:disabled{opacity:.4;cursor:default;}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* Phones and tablets. The walkthrough stays at the bottom of the screen while its figure is in
+   view, so the change each step makes can be seen; anything that scrolls sideways shows a soft
+   shadow on the side where more is hidden. */
+@media (max-width:900px){
+  .steps{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;max-height:44vh;overflow-y:auto;padding:12px 14px;gap:8px;box-shadow:0 -8px 26px rgba(0,0,0,.14);}
+  .steps h4{font-size:19px;}
+  .steps .body{font-size:15.5px;line-height:1.5;}
+}
+.hscroll,.mjx-d{
+  background:
+    linear-gradient(to right,var(--scroll-bg,var(--surface)) 30%,transparent) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--scroll-bg,var(--surface)) 30%,transparent) right center/36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent) right center/12px 100% no-repeat scroll;
+}
+.prose .mjx-d{--scroll-bg:var(--bg);}
 
 /* closing */
 .summary{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;display:grid;gap:12px;max-width:760px;}
@@ -173,7 +190,7 @@ footer p{margin:0;}
       <p>News moves markets. A headline such as <i>the bank raised rates after loan losses</i> matters for bank risk; a story about a boat drifting to a river bank does not. To use news in a risk model, such as the CoVaR model from the <a href="covering-numbers.html">post on covering numbers</a>, the text first has to be turned into numbers.</p>
       <p>The difficulty is that a word's meaning depends on the words around it. "Bank" means different things in the two sentences above. The Transformer (Vaswani et al., 2017) is a neural network built for exactly this: it lets every word look at every other word and update its own meaning. It is the architecture behind today's language models.</p>
       <h3>The setup</h3>
-      <p>A sentence is split into tokens \(w_1,\dots,w_n\), which are roughly words. Each token gets a vector of numbers, its embedding \(x_i\in\mathbb R^d\), learned from data. Words with related meanings get nearby vectors.</p>
+      <p>A sentence is split into tokens \(w_1,\dots,w_n\), which are roughly words. Each token gets a vector of \(d\) numbers, its embedding \(x_i\), learned from data. Words with related meanings get nearby vectors.</p>
       <p>On its own, \(x_i\) is the same in every sentence: "bank" always starts from the same vector. The Transformer's job is to turn these into new vectors in which each word has absorbed what it needs from the rest of the sentence:</p>
       <div class="mjx-d">\[ (x_1,\dots,x_n)\;\longmapsto\;(z_1,\dots,z_n). \]</div>
       <p>The main tool for this is called attention.</p>
@@ -192,7 +209,7 @@ footer p{margin:0;}
         <li>a <b>key</b> \(k_j=W_Kx_j\): the label a word shows to the others, used to match questions;</li>
         <li>a <b>value</b> \(v_j=W_Vx_j\): the information a word hands over when it is chosen.</li>
       </ul>
-      <p>Figure 1 uses vectors with only two coordinates, so they can be drawn: how much a word is about finance, and how much it is about rivers and nature. To keep the picture simple, the keys and values are the embeddings themselves.</p>
+      <p>Figure 1 uses vectors with only two coordinates, so they can be drawn: how much a word is about finance, and how much it is about rivers and nature. To keep the picture simple, the keys and values are the embeddings themselves, and the query is the embedding multiplied by 2.5.</p>
     </div>
     <aside class="side">
       <p><b>A library analogy.</b> The query is what you type into the catalogue, the keys are the titles on the shelves and the values are the books' contents. An ordinary search returns the single best match. Attention returns a blend of all the books, weighted by how well each title matches.</p>
@@ -205,14 +222,14 @@ footer p{margin:0;}
       <div class="figs">
         <div class="fig">
           <div class="key"><span class="c-fn"><i class="sq" style="background:var(--fn)"></i><span>selected word</span></span><span class="c-ball"><i></i><span>attention weight</span></span></div>
-          <div class="hscroll"><svg id="s1-sent" class="plot" viewBox="0 0 560 178" role="img" aria-label="The sentence, with the attention weights from the selected word to every word"></svg></div>
+          <div class="hscroll"><svg id="s1-sent" class="plot" viewBox="0 0 560 196" role="img" aria-label="The sentence, with the attention weights from the selected word to every word"></svg></div>
         </div>
         <div class="controls">
           <div class="ctl"><span>Sentence</span><span class="seg" role="group" aria-label="Sentence"><button id="s1-fin" type="button" aria-pressed="true">Finance news</button><button id="s1-riv" type="button" aria-pressed="false">River story</button></span></div>
           <div class="ctl"><label for="s1-tau">Sharpness</label><input id="s1-tau" type="range" min="0" max="4" step="0.1" value="1"><output id="s1-tauout" for="s1-tau">×1.0</output></div>
         </div>
         <div class="fig">
-          <div class="key"><span class="c-data"><i class="dot"></i><span>words</span></span><span class="c-fn"><i></i><span>query direction</span></span><span class="c-ball"><i class="sq"></i><span>weight</span></span><span class="c-mag"><i class="dia"></i><span>after attention</span></span></div>
+          <div class="key"><span class="c-data"><i class="dot"></i><span>words</span></span><span class="c-fn"><i></i><span>query direction</span></span><span class="c-ball"><i class="dot" style="width:11px;height:11px;box-sizing:border-box;border:1.5px solid currentColor;background:var(--ball-fill)"></i><span>weight (bigger circle, more weight)</span></span><span class="c-mag"><i class="dia"></i><span>after attention</span></span></div>
           <svg id="s1-map" class="plot narrow" viewBox="0 0 350 340" role="img" aria-label="Map of word vectors: finance on the horizontal axis, rivers and nature on the vertical axis"></svg>
         </div>
         <div class="readout">
@@ -228,31 +245,31 @@ footer p{margin:0;}
 
   <template id="s1-steps-t">
     <div class="step" data-title="Words become points">
-      <p>Each word starts as a vector. Here a vector has two coordinates, so each word is a point on the map: finance words lie to the right, river words higher up.</p>
+      <p>Each word starts as a vector. Here a vector has two coordinates (\(d=2\)), so each word is a point on the map: finance words lie to the right, river words higher up.</p>
       <p>"Bank" sits in the middle. On its own it is ambiguous.</p>
     </div>
     <div class="step" data-title="The query meets the keys">
-      <p>"Bank" sends out its query (the black arrow). Each word gets a score: the dot product of the query with that word's key,</p>
+      <p>"Bank" sends out its query \(q\) (the arrow). Each word \(j\) gets a score \(s_j\): the dot product of \(q\) and its key \(k_j\), divided by \(\sqrt d\).</p>
       <div class="mjx-d">\[ s_j=\frac{q\cdot k_j}{\sqrt d}. \]</div>
-      <p>A key that points the same way as the query, and is long, scores high. The dotted lines show this: the further along the arrow a word lands, the higher its score.</p>
+      <p>It is large when the key is long and points the same way as the query: the further along the arrow a word lands (dotted lines), the higher its score.</p>
     </div>
     <div class="step" data-title="Scores become weights">
-      <p>The softmax function turns the scores into weights:</p>
+      <p>The softmax function turns the scores into weights \(a_j\):</p>
       <div class="mjx-d">\[ a_j=\frac{e^{s_j}}{\sum_m e^{s_m}}. \]</div>
       <p>Every weight is positive and together they add up to one. Higher scores get more weight. The arcs, bars and red circles show the weights.</p>
     </div>
     <div class="step" data-title="Blend the values">
-      <p>The new vector for "bank" is the weighted average of the values:</p>
-      <div class="mjx-d">\[ z=\sum_j a_j\,v_j. \]</div>
-      <p>Most weight goes to rates, loan and losses, so "bank" moves towards finance (the gold diamond).</p>
+      <p>The new vector for "bank" is the weighted average of the values \(v_j\):</p>
+      <div class="mjx-d">\[ \text{new vector}=\sum_j a_j\,v_j. \]</div>
+      <p>Rates, loan and losses together get 60% of the weight, so "bank" moves towards finance (the gold diamond).</p>
     </div>
     <div class="step" data-title="Same word, other sentence">
-      <p>In the river story the weight goes to boat and river instead, and "bank" moves towards nature.</p>
+      <p>In the river story about half of the weight goes to boat and river instead, and "bank" moves towards nature.</p>
       <p>Same word, same starting vector, different meaning: the context decided.</p>
     </div>
     <div class="step" data-title="How sharp the focus is">
       <p>The slider multiplies all scores before the softmax. Turn it up and the weight piles onto the best-matching words; turn it to zero and every word gets the same weight.</p>
-      <p>Dividing by \(\sqrt d\) stops the scores from growing with the vector length \(d\), so in large models the focus does not become extreme by accident. Click other words to see what they look at.</p>
+      <p>Dividing by \(\sqrt d\) keeps the scores from growing just because the vectors have more coordinates, so in large models the focus does not become extreme by accident. Click other words to see what they look at.</p>
     </div>
   </template>
 
@@ -272,8 +289,9 @@ footer p{margin:0;}
     <div class="prose">
       <h2><span class="num">2</span>Word order needs a signal</h2>
       <p>Attention has a blind spot: the weights depend only on the vectors, not on where the words stand. "The bank sued the regulator" and "the regulator sued the bank" contain the same words, so attention gives "bank" exactly the same new vector in both. For risk, who sued whom matters.</p>
-      <p>The fix is to add a position vector \(p_i\) to each embedding before attention, so the model works with \(x_i+p_i\). The original Transformer builds \(p_i\) from sines and cosines that turn at different speeds:</p>
-      <div class="mjx-d">\[ p_{i,2k}=\sin(i\,\omega_k),\qquad p_{i,2k+1}=\cos(i\,\omega_k),\qquad \omega_k=10000^{-2k/d}. \]</div>
+      <p>The fix is to add a position vector to each embedding before attention: \(p_0\) to the first word, \(p_1\) to the second, and so on. The original Transformer builds the position vector \(p_i\) from sines and cosines. Its coordinates come in pairs, and pair number \(k\) is</p>
+      <div class="mjx-d">\[ p_{i,2k}=\sin(i\,\omega_k),\quad p_{i,2k+1}=\cos(i\,\omega_k). \]</div>
+      <p>Here \(i\) is the word's position, counted from 0, and \(\omega_k=10000^{-2k/d}\) is the speed of pair \(k\): 1 for the first pair, and smaller for each later one.</p>
       <p>Each pair of coordinates behaves like the hand of a clock that turns by \(\omega_k\) per position. Figure 2 shows what this achieves.</p>
     </div>
     <aside class="side">
@@ -292,10 +310,10 @@ footer p{margin:0;}
         </div>
         <div class="controls">
           <div class="ctl"><span>Position vectors</span><span class="seg" role="group" aria-label="Position vectors"><button id="s2-off" type="button" aria-pressed="true">Off</button><button id="s2-on" type="button" aria-pressed="false">On</button></span></div>
-          <div class="ctl"><label for="s2-i">Position <span style="font-style:italic;font-family:var(--serif)">i</span></label><input id="s2-i" type="range" min="0" max="49" step="1" value="1"><output id="s2-iout" for="s2-i">1</output></div>
+          <div class="ctl"><label for="s2-i">Position <span style="font-style:italic;font-family:var(--sans)">i</span></label><input id="s2-i" type="range" min="0" max="49" step="1" value="1"><output id="s2-iout" for="s2-i">1</output></div>
         </div>
         <div class="readout">
-          <span>output for "bank", sentence 1 versus sentence 2: <b id="s2-diff" class="c-mag"></b></span>
+          <span>new vector for "bank" in sentence 1 and in sentence 2: <b id="s2-diff" class="c-mag"></b></span>
         </div>
         <div class="pair">
           <div class="fig" id="s2-figclock">
@@ -308,7 +326,8 @@ footer p{margin:0;}
           </div>
         </div>
         <div class="fig" id="s2-figheat">
-          <div class="fig-cap"><b>All position vectors.</b> One column per position, one row per coordinate. Red is positive, black negative.</div>
+          <div class="fig-cap"><b>All position vectors.</b> One column per position, one row per coordinate. The stronger the colour, the further the number is from zero.</div>
+          <div class="key"><span class="c-ball"><i class="sq" style="background:var(--ball)"></i><span>positive</span></span><span class="c-fn"><i class="sq" style="background:var(--fn)"></i><span>negative</span></span></div>
           <div class="hscroll"><svg id="s2-heat" class="plot" viewBox="0 0 560 196" role="img" aria-label="Heat map of the position vectors"></svg></div>
         </div>
       </div>
@@ -318,22 +337,23 @@ footer p{margin:0;}
 
   <template id="s2-steps-t">
     <div class="step" data-title="A bag of words">
-      <p>Without positions, the two sentences are the same bag of words. Attention gives "bank" exactly the same output in both: the readout shows no difference.</p>
+      <p>Without positions, the two sentences are the same bag of words. Attention gives "bank" exactly the same new vector in both, as the readout shows.</p>
     </div>
     <div class="step" data-title="Add a position signal">
-      <p>Now each word enters as \(x_i+p_i\). "Bank" is at position 1 in the first sentence and at position 4 in the second, so its vector differs, and so do its weights and its output.</p>
+      <p>Now every word enters as its embedding plus the position vector written under it. Counting from 0, "bank" is at position 1 in the first sentence and 4 in the second, so it starts and ends at a different vector.</p>
+      <p>Here the gap is little more than the difference between the two position vectors. That is enough for the model to tell the sentences apart.</p>
     </div>
     <div class="step" data-title="Clocks at different speeds">
-      <p>Each pair of coordinates of \(p_i\) is a clock hand. The fast hand turns about 57° per position and tells neighbouring words apart. The slow hands barely move and tell far-apart words apart.</p>
+      <p>Each pair of coordinates of \(p_i\) is a clock hand. The fast hand turns about 57° per position and tells neighbouring words apart. The slow hands barely move within one sentence; in a long text they tell far-apart words apart.</p>
       <p>Drag the slider to walk along the sentence.</p>
     </div>
     <div class="step" data-title="The full pattern">
       <p>Put all the position vectors side by side. The top rows change quickly from one position to the next, the bottom rows slowly.</p>
       <p>No two columns are the same, so every position has its own signature.</p>
     </div>
-    <div class="step" data-title="Neighbours stand out">
-      <p>The similarity of a position vector with itself is 1. It drops quickly for the neighbouring positions, and positions further away all look about equally different.</p>
-      <p>The step from one position to the next is always the same turn of the clock hands, so the model can learn rules such as "pay attention to the previous word" that work anywhere in the sentence.</p>
+    <div class="step" data-title="Nearby positions look alike">
+      <p>The curve compares the position vector at \(i\) with every other one; 1 means identical. One position away it is still 0.94. Further away it is lower on the whole, with a bump about every six positions, where the fast hand comes back round.</p>
+      <p>Each step along the sentence is the same turn of the hands, so the model can learn rules such as "pay attention to the previous word" that work anywhere in the sentence.</p>
     </div>
   </template>
 
@@ -352,7 +372,8 @@ footer p{margin:0;}
       <p>A Transformer combines attention with a few simple pieces into a block, and repeats the block several times. Figure 3 walks through one block from the bottom up.</p>
     </div>
     <aside class="side">
-      <p><b>How big are real models?</b> The original Transformer had 6 blocks, 8 attention heads and vectors of 512 numbers, about 65 million parameters in total. Today's large language models use the same kind of block, many more of them, and billions of parameters.</p>
+      <p><b>How big are real models?</b> The original Transformer stacked 6 blocks to read a text and 6 more to write one, with vectors of 512 numbers: about 65 million learned numbers (its parameters) in total. Today's large language models use the same kind of block, many more of them, and billions of parameters.</p>
+      <p><b>Reading and writing.</b> This post describes the reading side. Models that write text use the same block with one change: each word may only look at the words before it.</p>
     </aside>
   </div>
 
@@ -373,11 +394,11 @@ footer p{margin:0;}
       <p>Each token is turned into its embedding plus its position vector, as in Figure 2. From here on, every word is a vector of \(d\) numbers.</p>
     </div>
     <div class="step" data-title="Several heads at once">
-      <p>A block runs several attentions in parallel, each with its own \(W_Q\), \(W_K\) and \(W_V\). These are the heads.</p>
+      <p>A block runs several attentions in parallel, each with its own \(W_Q\), \(W_K\) and \(W_V\). These are the heads; the original Transformer used 8 in every block.</p>
       <p>Each head can learn to look for something different, for example the topic, the previous word, or a broad overview. Their outputs are put side by side and mixed by one more matrix.</p>
     </div>
     <div class="step" data-title="Keep the original, fix the scale">
-      <p>The attention output is added to the word's own vector, \(x+\operatorname{Attention}(x)\). Thanks to this skip connection, a block only has to learn a correction, and the original information is never lost.</p>
+      <p>In Figure 1 the attention output replaced the word's vector. A real block adds it to the word's own vector \(x\) instead, giving \(x+\operatorname{Attention}(x)\). This is a skip connection: the block only has to learn a correction, and the original information is kept.</p>
       <p>Layer normalisation then rescales each vector to a standard size, which keeps training stable.</p>
     </div>
     <div class="step" data-title="Each word thinks on its own">
@@ -400,7 +421,7 @@ footer p{margin:0;}
 </section>
 
 <footer>
-  <p>The vectors in Figures 1 and 2 are small hand-picked examples; real models learn vectors with hundreds of coordinates. The head patterns in Figure 3 are illustrations.</p>
+  <p>The word vectors in Figure 1 are hand-picked and those in Figure 2 are random numbers; real models learn vectors with hundreds of coordinates. The head patterns in Figure 3 are illustrations.</p>
   <p>Reference: A. Vaswani et al. (2017), "Attention is all you need", <i>Advances in Neural Information Processing Systems</i>.</p>
 </footer>
 </div>
@@ -434,6 +455,18 @@ function axes(svg,o){
 /* typeset maths that a step inserts after MathJax has started */
 function typeset(el){const M=window.MathJax;if(M&&M.typesetPromise&&M.startup&&M.startup.promise){M.startup.promise.then(function(){return M.typesetPromise([el]);}).catch(function(){});}}
 
+/* Phones. Two diagrams are redrawn in a narrow layout when the screen is too narrow for the wide one
+   (onCompact re-runs their draw when the screen changes). The others scroll sideways, and reveal()
+   scrolls the part a step is about into view when it is hidden. */
+const mqC=window.matchMedia("(max-width:610px)");
+function onCompact(fn){if(mqC.addEventListener)mqC.addEventListener("change",fn);else if(mqC.addListener)mqC.addListener(fn);}
+function fit(svg,w,h){const c=mqC.matches;svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.style.minWidth=c?"0":"";svg.style.maxWidth=c?"420px":"";svg.style.margin=c?"0 auto":"";}
+function reveal(svg,x,vbw){
+  const b=svg.parentNode;if(!b||b.scrollWidth<=b.clientWidth+1)return;
+  const px=x/vbw*svg.getBoundingClientRect().width;
+  if(px<b.scrollLeft+40||px>b.scrollLeft+b.clientWidth-40)b.scrollLeft=Math.max(0,px-b.clientWidth/2);
+}
+
 /* stepper: reads its steps from a <template>, calls apply(i) on every change */
 function makeStepper(rootId,tplId,applies){
   const root=document.getElementById(rootId);
@@ -455,8 +488,8 @@ function makeStepper(rootId,tplId,applies){
 }
 
 /* =================== PART 1: attention =================== */
-const EMB={the:[0.04,0.1],bank:[0.6,0.6],raised:[0.45,0],rates:[1.3,0.05],after:[0.12,-0.04],loan:[1.0,0.25],losses:[1.2,-0.05],
-           boat:[0.25,1.0],drifted:[0,0.5],to:[0.08,-0.03],river:[0.05,1.3]};
+const EMB={the:[0.04,0.1],bank:[0.6,0.6],raised:[0.45,0],rates:[1.3,0.05],after:[0.12,0.04],loan:[1.0,0.25],losses:[1.2,-0.05],
+           boat:[0.25,1.0],drifted:[0,0.5],to:[0.08,0.03],river:[0.05,1.3]};
 const SENT={fin:["the","bank","raised","rates","after","loan","losses"],riv:["the","boat","drifted","to","the","river","bank"]};
 const CQ=2.5;   /* W_Q = 2.5 I, W_K = W_V = I */
 function attend(words,i,tau){
@@ -472,7 +505,7 @@ function attend(words,i,tau){
   const S=document.getElementById("s1-sent"),Mp=document.getElementById("s1-map"),slider=document.getElementById("s1-tau");
   const SX0=78,SX1=552;
   const mx=lin(-0.1,1.45,60,334),my=lin(-0.1,1.45,300,26);
-  const LAB={the:[6,-7,"start"],after:[8,4,"start"],to:[8,4,"start"],raised:[0,-9,"middle"],bank:[9,4,"start"],rates:[8,4,"start"],loan:[8,4,"start"],losses:[8,5,"start"],boat:[8,4,"start"],river:[8,4,"start"],drifted:[8,4,"start"]};
+  const LAB={the:[3,-9,"middle"],after:[8,4,"start"],to:[8,4,"start"],raised:[0,-9,"middle"],bank:[9,4,"start"],rates:[8,4,"start"],loan:[8,4,"start"],losses:[8,5,"start"],boat:[8,4,"start"],river:[8,4,"start"],drifted:[9,14,"start"]};
 
   function drawSent(r){
     clear(S);
@@ -494,15 +527,18 @@ function attend(words,i,tau){
       hit.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();sel=j;draw();}});
     });
     if(mode.scores){
-      TX(S,8,114,"score",{"font-size":"11"});
-      words.forEach(function(w,j){TX(S,cx(j),114,f2(r.s[j]),{"text-anchor":"middle",class:"mono","font-size":"11.5",fill:"var(--ink)"});});
+      /* the row shows the scores as the softmax receives them, that is after the sharpness slider has multiplied them */
+      TX(S,8,114,tau===1?"score":"score ×"+tau.toFixed(1),{"font-size":"11"});
+      words.forEach(function(w,j){TX(S,cx(j),114,f2(r.s[j]*tau),{"text-anchor":"middle",class:"mono","font-size":"11.5",fill:"var(--ink)"});});
     }
     if(mode.weights){
-      TX(S,8,152,"weight",{"font-size":"11"});
-      E("line",{x1:SX0,x2:SX1,y1:160,y2:160,stroke:"var(--rule)"},S);
-      words.forEach(function(w,j){const hgt=Math.min(36,70*r.a[j]);E("rect",{x:cx(j)-9,y:160-hgt,width:18,height:hgt,fill:"var(--ball-fill)",stroke:"var(--ball)","stroke-width":1.2},S);
-        TX(S,cx(j),174,r.a[j].toFixed(2),{"text-anchor":"middle",class:"mono","font-size":"10.5",fill:"var(--ball)"});});
+      /* bar height is proportional to the weight over the whole range 0 to 1 */
+      TX(S,8,170,"weight",{"font-size":"11"});
+      E("line",{x1:SX0,x2:SX1,y1:178,y2:178,stroke:"var(--rule)"},S);
+      words.forEach(function(w,j){const hgt=54*r.a[j];E("rect",{x:cx(j)-9,y:178-hgt,width:18,height:hgt,fill:"var(--ball-fill)",stroke:"var(--ball)","stroke-width":1.2},S);
+        TX(S,cx(j),192,r.a[j].toFixed(2),{"text-anchor":"middle",class:"mono","font-size":"10.5",fill:"var(--ball)"});});
     }
+    reveal(S,cx(sel),560);
   }
 
   function drawMap(r){
@@ -514,21 +550,35 @@ function attend(words,i,tau){
     const agg={};words.forEach(function(w,j){agg[w]=(agg[w]||0)+r.a[j];});
     const uniq=Object.keys(agg);
     const qn=Math.hypot(r.q[0],r.q[1])||1,qh=[r.q[0]/qn,r.q[1]/qn];
+    /* rough boxes of the labels already placed, so that a later label can avoid them */
+    const boxes=[];
+    function lbox(x,y,txt,anchor){const w=6.4*txt.length,x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;return [x0,x0+w,y-10,y+3];}
+    function hits(b){return boxes.filter(function(o){return b[0]<o[1]&&o[0]<b[1]&&b[2]<o[3]&&o[2]<b[3];}).length;}
     if(mode.query){
+      /* The arrow shows the direction of the query; a longer query gets a longer arrow, between 0.3 and 1.32,
+         so it always stays inside the plot. A thin line carries the direction on to the furthest word. */
+      const L=Math.min(1.32,Math.max(0.3,0.62*qn));let tmax=L;
+      uniq.forEach(function(w){const k=EMB[w];tmax=Math.max(tmax,k[0]*qh[0]+k[1]*qh[1]);});
+      if(tmax>L)E("line",{x1:mx(L*qh[0]),y1:my(L*qh[1]),x2:mx(tmax*qh[0]),y2:my(tmax*qh[1]),stroke:"var(--fn-soft)","stroke-width":1.2},Mp);
       uniq.forEach(function(w){const k=EMB[w],t=k[0]*qh[0]+k[1]*qh[1];E("line",{x1:mx(k[0]),y1:my(k[1]),x2:mx(t*qh[0]),y2:my(t*qh[1]),stroke:"var(--ball-soft)","stroke-width":1.1,"stroke-dasharray":"2 3"},Mp);
         E("circle",{cx:mx(t*qh[0]),cy:my(t*qh[1]),r:2,fill:"var(--ball)"},Mp);});
-      const L=1.32;E("line",{x1:mx(0),y1:my(0),x2:mx(L*qh[0]),y2:my(L*qh[1]),stroke:"var(--fn)","stroke-width":2.2,"marker-end":"url(#s1m-fn)"},Mp);
-      TX(Mp,mx(L*qh[0])+(qh[0]>0.9?-4:6),my(L*qh[1])+(qh[0]>0.9?-10:2),"query",{fill:"var(--fn)","font-weight":"600","text-anchor":qh[0]>0.9?"end":"start",class:"halo"});
+      E("line",{x1:mx(0),y1:my(0),x2:mx(L*qh[0]),y2:my(L*qh[1]),stroke:"var(--fn)","stroke-width":2.2,"marker-end":"url(#s1m-fn)"},Mp);
+      /* the label sits beside the tip, on the side where the selected word's own label is not */
+      const ql=L<0.8?[7,-5,"start"]:qh[0]>0.9?[-4,-10,"end"]:qh[1]>0.9?[7,-9,"start"]:[6,2,"start"],qx=mx(L*qh[0])+ql[0],qy=my(L*qh[1])+ql[1];
+      TX(Mp,qx,qy,"query",{fill:"var(--fn)","font-weight":"600","text-anchor":ql[2],class:"halo"});boxes.push(lbox(qx,qy,"query",ql[2]));
     }
     if(mode.weights){uniq.forEach(function(w){const k=EMB[w];E("circle",{cx:mx(k[0]),cy:my(k[1]),r:4+26*Math.sqrt(agg[w]),fill:"var(--ball-fill)",stroke:"var(--ball-soft)","stroke-width":1.2},Mp);});}
     uniq.forEach(function(w){const k=EMB[w],l=LAB[w]||[8,4,"start"],isSel=w===wsel;
       E("circle",{cx:mx(k[0]),cy:my(k[1]),r:isSel?5:3.8,fill:isSel?"var(--fn)":"var(--data)",stroke:"var(--surface)","stroke-width":1.2},Mp);
-      TX(Mp,mx(k[0])+l[0],my(k[1])+l[1],w,{"text-anchor":l[2],fill:isSel?"var(--fn)":"var(--ink)","font-size":"12","font-weight":isSel?"600":"400",class:"halo"});});
+      TX(Mp,mx(k[0])+l[0],my(k[1])+l[1],w,{"text-anchor":l[2],fill:isSel?"var(--fn)":"var(--ink)","font-size":"12","font-weight":isSel?"600":"400",class:"halo"});
+      boxes.push(lbox(mx(k[0])+l[0],my(k[1])+l[1],w,l[2]));});
     if(mode.output){
       const X=mx(r.z[0]),Y=my(r.z[1]),X0=mx(xs[0]),Y0=my(xs[1]),dx=X-X0,dy=Y-Y0,dl=Math.hypot(dx,dy);
       if(dl>14)E("line",{x1:X0,y1:Y0,x2:X-dx/dl*9,y2:Y-dy/dl*9,stroke:"var(--mag)","stroke-width":1.8,"stroke-dasharray":"5 3","marker-end":"url(#s1m-mag)"},Mp);
       E("path",{d:"M"+X+","+(Y-7)+"L"+(X+7)+","+Y+"L"+X+","+(Y+7)+"L"+(X-7)+","+Y+"Z",fill:"var(--mag)",stroke:"var(--surface)","stroke-width":1.2},Mp);
-      const right=X<200;TX(Mp,X+(right?11:-11),Y+4,wsel+" (after)",{fill:"var(--mag)","font-weight":"600","text-anchor":right?"start":"end",class:"halo"});
+      /* the label goes left or right of the diamond, whichever side is free; when the word has hardly moved, one line lower */
+      const txt=wsel+" (after)",ly=Y+(dl<22?19:4),cR=lbox(X+11,ly,txt,"start"),cL=lbox(X-11,ly,txt,"end"),hR=hits(cR)+(cR[1]>348?1:0),hL=hits(cL)+(cL[0]<62?1:0);
+      const right=hR===hL?X<200:hR<hL;TX(Mp,X+(right?11:-11),ly,txt,{fill:"var(--mag)","font-weight":"600","text-anchor":right?"start":"end",class:"halo"});
     }
   }
 
@@ -581,18 +631,22 @@ function attend(words,i,tau){
 
   function drawPair(){
     clear(P);
+    /* on a phone the five words are drawn closer together, so that both sentences fit without scrolling */
+    const cp=mqC.matches,x0=cp?20:50,slot=cp?61.5:100,bw=cp?57:88;
+    fit(P,cp?330:560,124);
     [S1,S2].forEach(function(words,row){
       const y=row?66:10;
-      TX(P,14,y+18,String(row+1),{class:"mono","font-size":"12",fill:"var(--muted)"});
-      words.forEach(function(w,j){const c=50+100*(j+0.5),isB=w==="bank";
-        E("rect",{x:c-44,y:y,width:88,height:26,rx:4,fill:isB?"var(--fn)":"var(--surface)",stroke:isB?"var(--fn)":"var(--rule)","stroke-width":1.2},P);
-        TX(P,c,y+17.5,w,{"text-anchor":"middle",fill:isB?"var(--surface)":"var(--ink)","font-size":"13","font-weight":isB?"600":"400"});
+      TX(P,cp?5:14,y+18,String(row+1),{class:"mono","font-size":"12",fill:"var(--muted)"});
+      words.forEach(function(w,j){const c=x0+slot*(j+0.5),isB=w==="bank";
+        E("rect",{x:c-bw/2,y:y,width:bw,height:26,rx:4,fill:isB?"var(--fn)":"var(--surface)",stroke:isB?"var(--fn)":"var(--rule)","stroke-width":1.2},P);
+        TX(P,c,y+17.5,w,{"text-anchor":"middle",fill:isB?"var(--surface)":"var(--ink)","font-size":cp?"12":"13","font-weight":isB?"600":"400"});
         if(posOn)TX(P,c,y+42,"+ p"+String.fromCharCode(8320+j),{"text-anchor":"middle",fill:"var(--ball)","font-size":"11.5",class:"mono"});
       });
     });
+    /* the readout: the distance between the two new vectors for "bank", as a share of the vector's own length */
     const z1=out(S1,1,posOn),z2=out(S2,4,posOn),dz=z1.map(function(v,c){return v-z2[c];});
     const rel=norm(dz)/norm(z1);
-    document.getElementById("s2-diff").textContent=rel<1e-9?"identical (0% difference)":"differ by "+Math.round(100*rel)+"%";
+    document.getElementById("s2-diff").textContent=rel<1e-9?"exactly the same":"different, "+Math.round(100*rel)+"% of the vector's length apart";
   }
   function drawClock(){
     clear(C);
@@ -617,7 +671,7 @@ function attend(words,i,tau){
     for(let s=0;s<NP;s++){let t=0;for(let c=0;c<d;c++)t+=a[c]*PE[s][c];const v=t/(d/2);dd+=(s?"L":"M")+sx(s).toFixed(1)+","+sy(v).toFixed(1);}
     E("path",{d:dd,fill:"none",stroke:"var(--fn)","stroke-width":2,"stroke-linejoin":"round"},Sm);
     E("circle",{cx:sx(pi),cy:sy(1),r:4.5,fill:"var(--fn)",stroke:"var(--surface)","stroke-width":1.5},Sm);
-    TX(Sm,sx(pi)+(pi>34?-8:8),sy(1)+14,"i = "+pi,{"text-anchor":pi>34?"end":"start",fill:"var(--fn)","font-size":"11",class:"mono halo"});
+    TX(Sm,sx(pi)+(pi>43?6:pi<6?-6:0),sy(1)-9,"i = "+pi,{"text-anchor":pi>43?"end":pi<6?"start":"middle",fill:"var(--fn)","font-size":"11",class:"mono halo"});
   }
   function drawHeat(){
     clear(H);
@@ -629,8 +683,10 @@ function attend(words,i,tau){
     TX(H,x0-8,y0+ch*8+4,"fast ↑ slow ↓",{"text-anchor":"end","font-size":"10"});
     [0,10,20,30,40,49].forEach(function(s){TX(H,x0+(s+0.5)*cw,y0+d*ch+16,String(s),{"text-anchor":"middle",class:"mono","font-size":"11"});});
     TX(H,x0+NP*cw/2,y0+d*ch+34,"position i",{"text-anchor":"middle",fill:"var(--ink)","font-size":"12"});
+    reveal(H,x0+(pi+0.5)*cw,560);
   }
   function draw(){document.getElementById("s2-iout").textContent=pi;drawPair();drawClock();drawSim();drawHeat();}
+  onCompact(draw);
   function setPos(on){posOn=on;document.getElementById("s2-off").setAttribute("aria-pressed",!on);document.getElementById("s2-on").setAttribute("aria-pressed",on);}
   function setI(i){pi=i;slider.value=i;}
   slider.addEventListener("input",function(){pi=+slider.value;focus(null);draw();});
@@ -648,89 +704,97 @@ function attend(words,i,tau){
 /* =================== PART 3: the block =================== */
 (function(){
   const D=document.getElementById("s3-diag");
-  let active="input";
+  let active="input",T=D;   /* T: the group that is being drawn into */
   const words=SENT.fin;
   const heads=[
     words.map(function(_,i){return attend(words,i,1).a;}),
     words.map(function(_,i){return words.map(function(__,j){return j===Math.max(0,i-1)?0.76:0.04;});}),
     words.map(function(){return words.map(function(){return 1/words.length;});})
   ];
+  /* On a phone the side panel is drawn under the block instead of beside it.
+     SPAN: the top and bottom of each panel's drawing, used to place it there. */
+  const SPAN={input:[138,342],attn:[142,300],add:[138,402],ff:[138,370],stack:[138,388],out:[188,392]};
   function isOn(k){return Array.isArray(k)?k.indexOf(active)>=0:active===k;}
   function box(k,x,y,w,h,label,ty){
     const on=isOn(k);
-    E("rect",{x:x,y:y,width:w,height:h,rx:5,fill:on?"var(--accent-soft)":"var(--surface)",stroke:on?"var(--accent)":"var(--rule)","stroke-width":on?1.8:1.2},D);
-    TX(D,x+w/2,ty!==undefined?ty:y+h/2+4.5,label,{"text-anchor":"middle",fill:on?"var(--ink)":"var(--muted)","font-size":"13","font-weight":on?"600":"500"});
+    E("rect",{x:x,y:y,width:w,height:h,rx:5,fill:on?"var(--accent-soft)":"var(--surface)",stroke:on?"var(--accent)":"var(--rule)","stroke-width":on?1.8:1.2},T);
+    TX(T,x+w/2,ty!==undefined?ty:y+h/2+4.5,label,{"text-anchor":"middle",fill:on?"var(--ink)":"var(--muted)","font-size":"13","font-weight":on?"600":"500"});
   }
-  function arrow(x1,y1,x2,y2,on){E("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:on?"var(--accent)":"var(--muted)","stroke-width":on?1.8:1.3,"marker-end":"url(#"+(on?"s3a-on":"s3a")+")"},D);}
-  function bars(x,y,vals,col){vals.forEach(function(v,i){const h=Math.max(1,Math.abs(v)*16);E("rect",{x:x+i*6,y:v>=0?y-h:y,width:5,height:h,fill:col},D);});E("line",{x1:x-2,x2:x+vals.length*6+1,y1:y,y2:y,stroke:"var(--rule)"},D);}
+  function arrow(x1,y1,x2,y2,on){E("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:on?"var(--accent)":"var(--muted)","stroke-width":on?1.8:1.3,"marker-end":"url(#"+(on?"s3a-on":"s3a")+")"},T);}
+  function bars(x,y,vals,col){vals.forEach(function(v,i){const h=Math.max(1,Math.abs(v)*16);E("rect",{x:x+i*6,y:v>=0?y-h:y,width:5,height:h,fill:col},T);});E("line",{x1:x-2,x2:x+vals.length*6+1,y1:y,y2:y,stroke:"var(--rule)"},T);}
 
-  function inset(){
+  function inset(cp){
     const X=338;
     if(active==="input"){
       const rng=mulberry32(5),emb=Array.from({length:8},function(){return gauss(rng)*0.8;});
       const pos=[];for(let k=0;k<4;k++){const w=Math.pow(10000,-2*k/8);pos.push(Math.sin(w),Math.cos(w));}
-      TX(D,X+8,150,'the word "bank" (position 1)',{fill:"var(--ink)","font-size":"12.5"});
-      bars(X+10,230,emb,"var(--data)");TX(D,X+66,236,"+",{"font-size":"16",fill:"var(--ink)"});
-      bars(X+82,230,pos,"var(--ball)");TX(D,X+138,236,"=",{"font-size":"16",fill:"var(--ink)"});
+      TX(T,X+8,150,'the word "bank" (position 1)',{fill:"var(--ink)","font-size":"12.5"});
+      bars(X+10,230,emb,"var(--data)");TX(T,X+66,236,"+",{"font-size":"16",fill:"var(--ink)"});
+      bars(X+82,230,pos,"var(--ball)");TX(T,X+138,236,"=",{"font-size":"16",fill:"var(--ink)"});
       bars(X+154,230,emb.map(function(v,i){return v+pos[i];}),"var(--accent)");
-      TX(D,X+33,282,"embedding",{"text-anchor":"middle","font-size":"11"});TX(D,X+105,282,"position",{"text-anchor":"middle","font-size":"11",fill:"var(--ball)"});TX(D,X+177,282,"input",{"text-anchor":"middle","font-size":"11",fill:"var(--accent)"});
-      TX(D,X+8,320,"Here d = 8 numbers per word;",{"font-size":"11.5"});TX(D,X+8,336,"real models use hundreds.",{"font-size":"11.5"});
+      TX(T,X+33,282,"embedding",{"text-anchor":"middle","font-size":"11"});TX(T,X+105,282,"position",{"text-anchor":"middle","font-size":"11",fill:"var(--ball)"});TX(T,X+177,282,"input",{"text-anchor":"middle","font-size":"11",fill:"var(--accent)"});
+      TX(T,X+8,320,"Here d = 8 numbers per word;",{"font-size":"11.5"});TX(T,X+8,336,"real models use hundreds.",{"font-size":"11.5"});
     }else if(active==="attn"){
-      const names=["head 1 · topic","head 2 · previous word","head 3 · broad"];
+      /* beside the block the three heads are stacked; under it (phone) they stand side by side */
+      const names=[["head 1","topic"],["head 2","previous word"],["head 3","broad"]];
       heads.forEach(function(Mx,h){
-        const y0=36+h*128,x0=X+52,cs=10;
-        TX(D,X+8,y0-8,names[h],{fill:"var(--ink)","font-size":"12","font-weight":"600"});
-        words.forEach(function(w,i){TX(D,x0-5,y0+i*cs+8,w,{"text-anchor":"end","font-size":"8.5"});
-          words.forEach(function(_,j){E("rect",{x:x0+j*cs,y:y0+i*cs,width:cs-1,height:cs-1,fill:"var(--ball)","fill-opacity":(0.06+0.94*Math.min(1,Mx[i][j]/0.5)).toFixed(3)},D);});});
+        const ox=cp?X-46+h*104:X+8,y0=cp?178:36+h*128,cs=cp?9:10,x0=ox+(cp?38:44);
+        if(cp){TX(T,ox,y0-22,names[h][0],{fill:"var(--ink)","font-size":"12","font-weight":"600"});TX(T,ox,y0-8,names[h][1],{fill:"var(--ink)","font-size":"11"});}
+        else TX(T,ox,y0-8,names[h][0]+" · "+names[h][1],{fill:"var(--ink)","font-size":"12","font-weight":"600"});
+        words.forEach(function(w,i){TX(T,x0-5,y0+i*cs+(cp?7:8),w,{"text-anchor":"end","font-size":cp?"8":"8.5"});
+          words.forEach(function(_,j){E("rect",{x:x0+j*cs,y:y0+i*cs,width:cs-1,height:cs-1,fill:"var(--ball)","fill-opacity":(0.06+0.94*Math.min(1,Mx[i][j]/0.5)).toFixed(3)},T);});});
       });
-      TX(D,X+8,418,"Row: the word asking.",{"font-size":"11"});TX(D,X+8,434,"Column: the word it looks at.",{"font-size":"11"});TX(D,X+8,450,"Darker: more weight.",{"font-size":"11"});
+      const lx=cp?X-46:X+8,ly=cp?262:418;
+      TX(T,lx,ly,"Row: the word asking.",{"font-size":"11"});TX(T,lx,ly+16,"Column: the word it looks at.",{"font-size":"11"});TX(T,lx,ly+32,"Darker: more weight.",{"font-size":"11"});
     }else if(active==="add"){
       const ox=X+24,oy=330,ax=X+104,ay=230,bx=X+196,by=252;
-      E("line",{x1:ox,y1:oy,x2:ax,y2:ay,stroke:"var(--data)","stroke-width":2.4,"marker-end":"url(#s3a-g)"},D);
-      E("line",{x1:ax,y1:ay,x2:bx,y2:by,stroke:"var(--mag)","stroke-width":2.4,"marker-end":"url(#s3a-m)"},D);
-      E("line",{x1:ox,y1:oy,x2:bx,y2:by,stroke:"var(--accent)","stroke-width":2.4,"stroke-dasharray":"6 4","marker-end":"url(#s3a-on)"},D);
-      TX(D,(ox+ax)/2-8,(oy+ay)/2,"x",{"text-anchor":"end",class:"it","font-size":"15",fill:"var(--ink)"});
-      TX(D,(ax+bx)/2,ay-8,"attention output",{"text-anchor":"middle","font-size":"11.5",fill:"var(--mag)"});
-      TX(D,(ox+bx)/2+14,(oy+by)/2+18,"x + output",{"text-anchor":"start","font-size":"11.5",fill:"var(--accent)"});
-      TX(D,X+8,150,"Skip connection: keep x,",{fill:"var(--ink)","font-size":"12.5"});TX(D,X+8,167,"add only a correction.",{fill:"var(--ink)","font-size":"12.5"});
-      TX(D,X+8,380,"Then each vector is rescaled",{"font-size":"11.5"});TX(D,X+8,396,"to a standard size.",{"font-size":"11.5"});
+      E("line",{x1:ox,y1:oy,x2:ax,y2:ay,stroke:"var(--data)","stroke-width":2.4,"marker-end":"url(#s3a-g)"},T);
+      E("line",{x1:ax,y1:ay,x2:bx,y2:by,stroke:"var(--mag)","stroke-width":2.4,"marker-end":"url(#s3a-m)"},T);
+      E("line",{x1:ox,y1:oy,x2:bx,y2:by,stroke:"var(--accent)","stroke-width":2.4,"stroke-dasharray":"6 4","marker-end":"url(#s3a-on)"},T);
+      TX(T,(ox+ax)/2-8,(oy+ay)/2,"x",{"text-anchor":"end",class:"it","font-size":"15",fill:"var(--ink)"});
+      TX(T,(ax+bx)/2,ay-8,"attention output",{"text-anchor":"middle","font-size":"11.5",fill:"var(--mag)"});
+      TX(T,(ox+bx)/2+14,(oy+by)/2+18,"x + output",{"text-anchor":"start","font-size":"11.5",fill:"var(--accent)"});
+      TX(T,X+8,150,"Skip connection: keep x,",{fill:"var(--ink)","font-size":"12.5"});TX(T,X+8,167,"add only a correction.",{fill:"var(--ink)","font-size":"12.5"});
+      TX(T,X+8,380,"Then each vector is rescaled",{"font-size":"11.5"});TX(T,X+8,396,"to a standard size.",{"font-size":"11.5"});
     }else if(active==="ff"){
-      const L=[[X+40,3],[X+108,5],[X+176,3]],cy=250,gap=30,pts=L.map(function(l){const out=[];for(let i=0;i<l[1];i++)out.push([l[0],cy+(i-(l[1]-1)/2)*gap]);return out;});
-      for(let a=0;a<2;a++)pts[a].forEach(function(p){pts[a+1].forEach(function(q){E("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"var(--rule)","stroke-width":1},D);});});
-      pts.forEach(function(l){l.forEach(function(p){E("circle",{cx:p[0],cy:p[1],r:7,fill:"var(--surface)",stroke:"var(--accent)","stroke-width":1.6},D);});});
-      TX(D,X+8,150,"The same small network",{fill:"var(--ink)","font-size":"12.5"});TX(D,X+8,167,"for every word,",{fill:"var(--ink)","font-size":"12.5"});TX(D,X+8,184,"one word at a time.",{fill:"var(--ink)","font-size":"12.5"});
-      TX(D,X+40,348,"in",{"text-anchor":"middle","font-size":"11"});TX(D,X+108,348,"hidden layer",{"text-anchor":"middle","font-size":"11"});TX(D,X+176,348,"out",{"text-anchor":"middle","font-size":"11"});
+      const L=[[X+40,3],[X+108,5],[X+176,3]],cy=268,gap=30,pts=L.map(function(l){const out=[];for(let i=0;i<l[1];i++)out.push([l[0],cy+(i-(l[1]-1)/2)*gap]);return out;});
+      for(let a=0;a<2;a++)pts[a].forEach(function(p){pts[a+1].forEach(function(q){E("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"var(--rule)","stroke-width":1},T);});});
+      pts.forEach(function(l){l.forEach(function(p){E("circle",{cx:p[0],cy:p[1],r:7,fill:"var(--surface)",stroke:"var(--accent)","stroke-width":1.6},T);});});
+      TX(T,X+8,150,"The same small network",{fill:"var(--ink)","font-size":"12.5"});TX(T,X+8,167,"for every word,",{fill:"var(--ink)","font-size":"12.5"});TX(T,X+8,184,"one word at a time.",{fill:"var(--ink)","font-size":"12.5"});
+      TX(T,X+40,366,"in",{"text-anchor":"middle","font-size":"11"});TX(T,X+108,366,"hidden layer",{"text-anchor":"middle","font-size":"11"});TX(T,X+176,366,"out",{"text-anchor":"middle","font-size":"11"});
     }else if(active==="stack"){
       const lab=["block 1","block 2","…","block L"];
-      lab.forEach(function(l,n){const y=330-n*56;E("rect",{x:X+40,y:y,width:140,height:36,rx:5,fill:n===2?"none":"var(--accent-soft)",stroke:n===2?"none":"var(--accent)","stroke-width":1.4},D);
-        TX(D,X+110,y+23,l,{"text-anchor":"middle",fill:"var(--ink)","font-size":"12.5"});
+      lab.forEach(function(l,n){const y=330-n*56;E("rect",{x:X+40,y:y,width:140,height:36,rx:5,fill:n===2?"none":"var(--accent-soft)",stroke:n===2?"none":"var(--accent)","stroke-width":1.4},T);
+        TX(T,X+110,y+23,l,{"text-anchor":"middle",fill:"var(--ink)","font-size":"12.5"});
         if(n<3)arrow(X+110,y,X+110,y-18,true);});
-      TX(D,X+110,382,"early: nearby words, grammar",{"text-anchor":"middle","font-size":"11"});
-      TX(D,X+110,150,"later: topic, who did what",{"text-anchor":"middle","font-size":"11"});
+      TX(T,X+110,382,"early: nearby words, grammar",{"text-anchor":"middle","font-size":"11"});
+      TX(T,X+110,150,"later: topic, who did what",{"text-anchor":"middle","font-size":"11"});
     }else if(active==="out"){
       const rng=mulberry32(11);
-      for(let w=0;w<4;w++)for(let c=0;c<6;c++)E("rect",{x:X+16+w*22,y:200+c*14,width:16,height:12,fill:"var(--accent)","fill-opacity":(0.2+0.75*rng()).toFixed(2)},D);
-      TX(D,X+56,300,"one vector per word",{"text-anchor":"middle","font-size":"11"});
-      arrow(X+110,242,X+138,242,true);TX(D,X+124,232,"average",{"text-anchor":"middle","font-size":"10.5"});
-      for(let c=0;c<6;c++)E("rect",{x:X+146,y:200+c*14,width:16,height:12,fill:"var(--mag)","fill-opacity":(0.35+0.1*c).toFixed(2)},D);
-      TX(D,X+154,300,"the text",{"text-anchor":"middle","font-size":"11"});
+      for(let w=0;w<4;w++)for(let c=0;c<6;c++)E("rect",{x:X+16+w*22,y:200+c*14,width:16,height:12,fill:"var(--accent)","fill-opacity":(0.2+0.75*rng()).toFixed(2)},T);
+      TX(T,X+56,300,"one vector per word",{"text-anchor":"middle","font-size":"11"});
+      arrow(X+110,242,X+138,242,true);TX(T,X+124,232,"average",{"text-anchor":"middle","font-size":"10.5"});
+      for(let c=0;c<6;c++)E("rect",{x:X+146,y:200+c*14,width:16,height:12,fill:"var(--mag)","fill-opacity":(0.35+0.1*c).toFixed(2)},T);
+      TX(T,X+154,300,"the text",{"text-anchor":"middle","font-size":"11"});
       arrow(X+154,312,X+154,346,true);
-      E("rect",{x:X+86,y:350,width:124,height:36,rx:5,fill:"var(--mag-fill)",stroke:"var(--mag)","stroke-width":1.4},D);
-      TX(D,X+148,373,"risk forecast",{"text-anchor":"middle",fill:"var(--ink)","font-size":"12.5"});
+      E("rect",{x:X+86,y:350,width:124,height:36,rx:5,fill:"var(--mag-fill)",stroke:"var(--mag)","stroke-width":1.4},T);
+      TX(T,X+148,373,"risk forecast",{"text-anchor":"middle",fill:"var(--ink)","font-size":"12.5"});
     }
   }
 
   function draw(){
-    clear(D);
+    clear(D);T=D;
+    const cp=mqC.matches,sp=SPAN[active];
+    fit(D,cp?330:560,cp?496+sp[1]-sp[0]:480);
     const defs=E("defs",{},D);marker(defs,"s3a","var(--muted)");marker(defs,"s3a-on","var(--accent)");marker(defs,"s3a-g","var(--data)");marker(defs,"s3a-m","var(--mag)");
     const stackOn=active==="stack";
     E("rect",{x:30,y:70,width:272,height:302,rx:9,fill:"none",stroke:stackOn?"var(--accent)":"var(--rule)","stroke-width":stackOn?1.8:1.3,"stroke-dasharray":"6 5"},D);
     TX(D,42,92,"one block",{"font-size":"11",fill:stackOn?"var(--accent)":"var(--muted)"});
-    TX(D,312,228,"× L",{class:"mono","font-size":"20",fill:stackOn?"var(--accent)":"var(--muted)","font-weight":"500"});
+    TX(D,290,92,"repeated L times",{"text-anchor":"end","font-size":"11",fill:stackOn?"var(--accent)":"var(--muted)"});
     /* residual (skip) paths */
     const addOn=active==="add";
     [[358,259],[234,141]].forEach(function(p){const c=addOn?"var(--accent)":"var(--muted)";
-      E("path",{d:"M165,"+p[0]+"H290V"+p[1]+"H286",fill:"none",stroke:c,"stroke-width":addOn?1.8:1.2,"stroke-dasharray":addOn?"":"4 3","marker-end":"url(#"+(addOn?"s3a-on":"s3a")+")"},D);
+      E("path",{d:"M165,"+p[0]+"H290V"+p[1]+"H280",fill:"none",stroke:c,"stroke-width":addOn?1.8:1.2,"stroke-dasharray":addOn?"":"4 3","marker-end":"url(#"+(addOn?"s3a-on":"s3a")+")"},D);
       E("circle",{cx:165,cy:p[0],r:3,fill:c},D);});
     /* boxes, bottom to top */
     words.slice(0,4).forEach(function(w,j){const on=active==="input";E("rect",{x:55+j*57,y:446,width:52,height:24,rx:4,fill:"var(--surface)",stroke:on?"var(--accent)":"var(--rule)"},D);TX(D,81+j*57,462,w,{"text-anchor":"middle",fill:"var(--ink)","font-size":"12"});});
@@ -747,8 +811,12 @@ function attend(words,i,tau){
     box(["add","ff"],52,128,226,26,"Add & normalise");
     arrow(165,128,165,50,active==="out"||stackOn);
     box("out",52,14,226,34,"Summary → forecast");
-    inset();
+    /* the side panel: beside the block, or under it on a phone */
+    if(cp)E("line",{x1:30,x2:302,y1:482,y2:482,stroke:"var(--rule)"},D);
+    T=E("g",cp?{transform:"translate(-284,"+(492-sp[0])+")"}:{},D);
+    inset(cp);
   }
+  onCompact(draw);
   makeStepper("s3-steps","s3-steps-t",["input","attn","add","ff","stack","out"].map(function(k){return function(){active=k;draw();};}));
 })();
 })();
